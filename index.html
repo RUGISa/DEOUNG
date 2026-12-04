@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>나는 어디서 시작되는가</title>
+<title>自己意識はどこから始まるのか</title>
 <style>
 /* VOICE a quiet research talk: one statement per slide, plenty of white
    IDEA a printed keynote deck; each slide a single sheet, each key press advances a complete slide
@@ -83,6 +83,28 @@ rt{font-size:.52em;font-weight:500;color:var(--self);letter-spacing:0}
 [data-edition=ja] .jp-number{font-size:clamp(58px,10vw,132px);margin-bottom:16px}
 @media(max-width:480px){.hint{max-width:42%;line-height:1.3;text-align:right}}
 </style>
+<style>
+.trial{width:min(100%,800px);margin-top:clamp(18px,3.7vh,35px)}
+.trial-hint{margin-top:12px}
+.trial-choices{display:flex;gap:8px;flex-wrap:wrap}
+.trial-choice{font:inherit;font-size:clamp(13px,1.55vw,16px);line-height:1.45;min-height:42px;padding:8px 13px;color:var(--ink);background:#fff;border:1px solid var(--soft);border-radius:3px;cursor:pointer}
+.trial-choice:hover{border-color:var(--self)}
+.trial-choice[aria-pressed=true]{font-weight:700;color:var(--self);border-color:var(--self);background:#f0f6ff}
+.trial-choice:focus-visible{outline:2px solid var(--self);outline-offset:2px}
+.trial-results{margin-top:clamp(15px,3vh,28px)}
+.trial-panel:not([hidden]){display:grid;gap:clamp(8px,1.5vh,13px)}
+.trial-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:baseline;font-size:clamp(13px,1.65vw,16px)}
+.trial-value{color:var(--self);font-size:clamp(19px,2.5vw,29px);line-height:1.12;font-variant-numeric:tabular-nums}
+.trial-value.lower{color:var(--warm)}
+.trial-track{position:relative;grid-column:1/-1;height:7px;background:#ececf0}
+.trial-track i{position:absolute;left:var(--start);width:var(--width);height:100%;background:var(--self);animation:trial-enter .42s ease-out both;transform-origin:left}
+.trial-track i.lower{background:var(--warm);transform-origin:right}
+.trial-track.signed::after,.trial-track.chance::after{content:"";position:absolute;inset:-3px auto -3px 50%;border-left:1px solid var(--mid)}
+.trial-track.chance::after{border-left-style:dashed}
+.trial-note{margin-top:clamp(12px,2.7vh,24px);color:var(--mid)}
+html[lang=ja] .trial-choice,html[lang=ja] .trial-note{line-height:1.85}
+@keyframes trial-enter{from{transform:scaleX(.05);opacity:.3}to{transform:scaleX(1);opacity:1}}
+</style>
 <main class="deck" id="deck">
 <section class="slide" data-edition="ko" data-title="표지" aria-label="PDF 1쪽 · 표지" inert><div class="inner">
 <p class="lab">연구 발표 · 2026년 12월</p>
@@ -135,45 +157,167 @@ rt{font-size:.52em;font-weight:500;color:var(--self);letter-spacing:0}
 <p class="cap f">점은 비교한 두 조건의 차이, 가로선은 그 차이의 불확실성, 점선은 각 실험의 최소 기준이에요.</p>
 <p class="cap">진화 실험에서 성과에 따라 부모를 고른 효과는, 새 몸의 움직임을 예측하는 과제에서 기준보다 작았어요.</p></div></section>
 <section class="slide" data-edition="ko" data-title="자기모델과 사회적 형성" aria-label="PDF 17쪽 · 자기모델과 사회적 형성" inert><div class="inner"><h2 class="t2">몸을 다루는 능력과 협동에도 변화가 있었어요.</h2><div class="cards"><div><b>자기모델</b><p>새 몸으로 목표에 도달하는 데 준 도움은 MLP에서 2.2%포인트, GRU에서 7.3%포인트였어요. GRU에서는 최소 기준을 넘었어요.</p></div><div><b>사회적 형성</b><p>실제로 반응하는 상대와 연습하니 협동이 좋아졌어요. 자기 몸을 구분하는 점수는 높아지지 않았어요.</p></div></div></div></section>
-<section class="slide" data-edition="ko" data-title="고차 사고" aria-label="PDF 18쪽 · 고차 사고" inert><div class="inner">
-<p class="lab">1단계 · 고차 사고와 창발</p>
-<div class="num blue">+0.092</div>
-<p class="sub">답 100개 중 25개만 다시 볼 수 있어요. <b>자기 확신</b>으로 고를 때가 <b>바깥 단서</b>로 고를 때보다 재검토 100건당 순수하게 고친 오류가 9.2건 더 많았어요.</p>
-<hr class="rule f">
-<p class="sub f" style="margin-top:0">문제마다 붙은 확신 정보를 섞자 이점이 사라졌어요. 두 AI 구조에서 모두 자기 확신을 쓰는 방식이 더 나았어요.</p>
-<p class="cap">창발 실험에서는 장치를 함께 켰을 때 각 효과의 합을 넘는 추가 이득을 확인하지 못했어요.</p></div></section>
-<section class="slide" data-edition="ko" data-title="같은 문제로 비교" aria-label="PDF 19쪽 · 같은 문제로 비교" inert><div class="inner"><h2 class="t2">16가지 조합으로 같은 문제를 풀었어요.</h2><div class="cards"><div><b>어떻게?</b><p>진화, 자기모델, 사회적 상호작용, 고차 사고를 각각 켜고 껐어요. 네 조건의 조합은 16가지예요.</p></div><div><b>무엇을 비교했나?</b><p>자기 몸 구분, 목표 도달, 오류 수정, 협동을 같은 방식으로 비교했어요.</p></div><div><b>뜻밖의 결과</b><p>네 가지를 모두 꺼도 자기 몸 구분 정확도가 81.5%였어요.</p></div></div></div></section>
+<section class="slide" data-edition="ko" data-title="고차 사고" aria-label="PDF 18쪽 · 고차 사고" inert><div class="inner"><h2 class="t2">어떤 답을 다시 볼까?</h2>
+<p class="sub trial-hint">답 100개 중 25개만 다시 볼 때, 고르는 방법을 바꿔 보세요.</p>
+<div class="trial">
+<div class="trial-choices" role="group" aria-label="실험 조건"><button class="trial-choice" type="button" data-choice="0" aria-pressed="true">자기 확신</button><button class="trial-choice" type="button" data-choice="1" aria-pressed="false">외부 단서</button><button class="trial-choice" type="button" data-choice="2" aria-pressed="false">무작위</button><button class="trial-choice" type="button" data-choice="3" aria-pressed="false">확신을 섞기</button></div>
+<div class="trial-results" aria-live="polite"><div class="trial-panel" data-panel="0"><div class="trial-row">
+<span>100건당 순수 수정</span><strong class="trial-value">+7.8</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="" style="--start:50.00%;--width:19.50%"></i></div>
+</div><div class="trial-row">
+<span>최종 정확도</span><strong class="trial-value">83.0%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:83.00%"></i></div>
+</div></div><div class="trial-panel" data-panel="1" hidden><div class="trial-row">
+<span>100건당 순수 수정</span><strong class="trial-value lower">−1.4</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="lower" style="--start:46.50%;--width:3.50%"></i></div>
+</div><div class="trial-row">
+<span>최종 정확도</span><strong class="trial-value">80.7%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:80.70%"></i></div>
+</div></div><div class="trial-panel" data-panel="2" hidden><div class="trial-row">
+<span>100건당 순수 수정</span><strong class="trial-value">+2.3</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="" style="--start:50.00%;--width:5.75%"></i></div>
+</div><div class="trial-row">
+<span>최종 정확도</span><strong class="trial-value">81.6%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:81.60%"></i></div>
+</div></div><div class="trial-panel" data-panel="3" hidden><div class="trial-row">
+<span>100건당 순수 수정</span><strong class="trial-value lower">−19.9</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="lower" style="--start:0.25%;--width:49.75%"></i></div>
+</div><div class="trial-row">
+<span>최종 정확도</span><strong class="trial-value">76.1%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:76.10%"></i></div>
+</div></div></div>
+<p class="cap trial-note">1단계 · 표 13 · 첫 답의 정확도는 81.0%였어요. 순수 수정은 고친 오답에서 망친 정답을 뺀 값이에요. 창발 실험에서는 조합에 따른 추가 이득이 확인되지 않았어요.</p>
+</div></div></section>
+<section class="slide" data-edition="ko" data-title="같은 문제로 비교" aria-label="PDF 19쪽 · 같은 문제로 비교" inert><div class="inner"><h2 class="t2">켜는 조건을 바꾸면?</h2>
+<p class="sub trial-hint">조합을 골라 네 과제의 성적을 비교해 보세요.</p>
+<div class="trial">
+<div class="trial-choices" role="group" aria-label="실험 조건"><button class="trial-choice" type="button" data-choice="0" aria-pressed="true">모두 끔</button><button class="trial-choice" type="button" data-choice="1" aria-pressed="false">진화만</button><button class="trial-choice" type="button" data-choice="2" aria-pressed="false">자기모델만</button><button class="trial-choice" type="button" data-choice="3" aria-pressed="false">사회적 상호작용만</button><button class="trial-choice" type="button" data-choice="4" aria-pressed="false">고차 사고만</button><button class="trial-choice" type="button" data-choice="5" aria-pressed="false">모두 켬</button></div>
+<div class="trial-results" aria-live="polite"><div class="trial-panel" data-panel="0"><div class="trial-row">
+<span>자기 몸 구분</span><strong class="trial-value">81.5%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:81.50%"></i></div>
+</div><div class="trial-row">
+<span>목표 도달</span><strong class="trial-value">27.7%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:27.70%"></i></div>
+</div><div class="trial-row">
+<span>오류 수정</span><strong class="trial-value">+5.9</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="" style="--start:50.00%;--width:14.75%"></i></div>
+</div><div class="trial-row">
+<span>협동 성공</span><strong class="trial-value">22.9%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:22.90%"></i></div>
+</div></div><div class="trial-panel" data-panel="1" hidden><div class="trial-row">
+<span>자기 몸 구분</span><strong class="trial-value">81.4%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:81.40%"></i></div>
+</div><div class="trial-row">
+<span>목표 도달</span><strong class="trial-value">27.7%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:27.70%"></i></div>
+</div><div class="trial-row">
+<span>오류 수정</span><strong class="trial-value">+5.7</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="" style="--start:50.00%;--width:14.25%"></i></div>
+</div><div class="trial-row">
+<span>협동 성공</span><strong class="trial-value">22.9%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:22.90%"></i></div>
+</div></div><div class="trial-panel" data-panel="2" hidden><div class="trial-row">
+<span>자기 몸 구분</span><strong class="trial-value">80.5%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:80.50%"></i></div>
+</div><div class="trial-row">
+<span>목표 도달</span><strong class="trial-value">27.8%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:27.80%"></i></div>
+</div><div class="trial-row">
+<span>오류 수정</span><strong class="trial-value">+5.9</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="" style="--start:50.00%;--width:14.75%"></i></div>
+</div><div class="trial-row">
+<span>협동 성공</span><strong class="trial-value">22.8%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:22.80%"></i></div>
+</div></div><div class="trial-panel" data-panel="3" hidden><div class="trial-row">
+<span>자기 몸 구분</span><strong class="trial-value">79.7%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:79.70%"></i></div>
+</div><div class="trial-row">
+<span>목표 도달</span><strong class="trial-value">27.7%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:27.70%"></i></div>
+</div><div class="trial-row">
+<span>오류 수정</span><strong class="trial-value">+5.6</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="" style="--start:50.00%;--width:14.00%"></i></div>
+</div><div class="trial-row">
+<span>협동 성공</span><strong class="trial-value">24.2%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:24.20%"></i></div>
+</div></div><div class="trial-panel" data-panel="4" hidden><div class="trial-row">
+<span>자기 몸 구분</span><strong class="trial-value">81.6%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:81.60%"></i></div>
+</div><div class="trial-row">
+<span>목표 도달</span><strong class="trial-value">27.7%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:27.70%"></i></div>
+</div><div class="trial-row">
+<span>오류 수정</span><strong class="trial-value">+15.9</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="" style="--start:50.00%;--width:39.75%"></i></div>
+</div><div class="trial-row">
+<span>협동 성공</span><strong class="trial-value">22.8%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:22.80%"></i></div>
+</div></div><div class="trial-panel" data-panel="5" hidden><div class="trial-row">
+<span>자기 몸 구분</span><strong class="trial-value">78.4%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:78.40%"></i></div>
+</div><div class="trial-row">
+<span>목표 도달</span><strong class="trial-value">27.7%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:27.70%"></i></div>
+</div><div class="trial-row">
+<span>오류 수정</span><strong class="trial-value">+15.1</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="" style="--start:50.00%;--width:37.75%"></i></div>
+</div><div class="trial-row">
+<span>협동 성공</span><strong class="trial-value">24.0%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:24.00%"></i></div>
+</div></div></div>
+<p class="cap trial-note">2단계 · 표 16 · 전체 16가지 중 대표 6가지예요. 오류 수정은 재검토 100건당 순수 수정 건수예요.</p>
+</div></div></section>
 <section class="slide" data-edition="ko" data-title="발견" aria-label="PDF 20쪽 · 발견" inert><div class="inner">
 <p class="lab">2단계에서 가장 중요한 관찰</p>
 <div class="num">0.815</div>
 <p class="sub">81.5%는 모든 장치를 끈 상태에서의 자기 몸 구분 정확도예요.</p>
 <p class="sub f"><b>고차 사고는 오류 수정을 도왔어요. 그래서 연구는 자기 몸을 구분하는 데 쓰이는 정보를 따로 찾아봤어요.</b></p>
 </div></section>
-<section class="slide" data-edition="ko" data-title="3단계" aria-label="PDF 21쪽 · 3단계" inert><div class="inner">
-<p class="lab">3단계 · 바탕의 원인</p>
-<h2 class="t2">내 명령 정보를 지우면, ‘나’도 사라질까.</h2>
-
-<div class="seq">
-<div class="f"><div class="v">0.816</div><p>정상</p></div>
-<div class="f"><div class="v" style="color:var(--mid)">0.499</div><p>명령 정보를 지우고 학습 — 찍기 수준</p></div>
-<div class="f"><div class="v" style="color:var(--warm)">0.478</div><p>다 배운 뒤 시험 도중 끊기</p></div>
-<div class="f"><div class="v blue">0.816</div><p>다시 연결 — 곧바로 회복</p></div>
-</div>
-<p class="sub f" style="margin-top:44px"><b>두 칸의 움직임은 그대로 보여 줬어요. 내 명령을 함께 볼 수 있을 때 자기 몸을 더 잘 찾았어요.</b></p>
-</div></section>
+<section class="slide" data-edition="ko" data-title="3단계" aria-label="PDF 21쪽 · 3단계" inert><div class="inner"><h2 class="t2">명령을 끊었다가 다시 연결해 보세요.</h2>
+<p class="sub trial-hint">AI가 자기 명령을 볼 수 있는지에 따라, 자기 몸을 찾는 정확도가 달라져요.</p>
+<div class="trial">
+<div class="trial-choices" role="group" aria-label="실험 조건"><button class="trial-choice" type="button" data-choice="0" aria-pressed="true">정상</button><button class="trial-choice" type="button" data-choice="1" aria-pressed="false">시험 중 차단</button><button class="trial-choice" type="button" data-choice="2" aria-pressed="false">다시 연결</button><button class="trial-choice" type="button" data-choice="3" aria-pressed="false">명령 없이 학습</button></div>
+<div class="trial-results" aria-live="polite"><div class="trial-panel" data-panel="0"><div class="trial-row">
+<span>자기 몸 구분 정확도</span><strong class="trial-value">81.6%</strong>
+<div class="trial-track chance" aria-hidden="true"><i class="" style="--start:0.00%;--width:81.60%"></i></div>
+</div></div><div class="trial-panel" data-panel="1" hidden><div class="trial-row">
+<span>자기 몸 구분 정확도</span><strong class="trial-value">47.8%</strong>
+<div class="trial-track chance" aria-hidden="true"><i class="" style="--start:0.00%;--width:47.80%"></i></div>
+</div></div><div class="trial-panel" data-panel="2" hidden><div class="trial-row">
+<span>자기 몸 구분 정확도</span><strong class="trial-value">81.6%</strong>
+<div class="trial-track chance" aria-hidden="true"><i class="" style="--start:0.00%;--width:81.60%"></i></div>
+</div></div><div class="trial-panel" data-panel="3" hidden><div class="trial-row">
+<span>자기 몸 구분 정확도</span><strong class="trial-value">49.9%</strong>
+<div class="trial-track chance" aria-hidden="true"><i class="" style="--start:0.00%;--width:49.90%"></i></div>
+</div></div></div>
+<p class="cap trial-note">3단계 · 표 18 · 막대의 점선은 두 가지 중 하나를 찍었을 때 기대되는 50%예요.</p>
+</div></div></section>
 <section class="slide" data-edition="ko" data-title="기억과 자기 예측" aria-label="PDF 22쪽 · 기억과 자기 예측" inert><div class="inner"><h2 class="t2">지난번 기억은 언제 도움이 될까?</h2><div class="cards"><div><b>같은 몸, 다른 자리</b><p>자기 기억이 있으면 자기 몸을 더 잘 찾고 목표에도 더 잘 도달했어요.</p></div><div><b>몸이 아예 바뀐 경우</b><p>예전 몸의 기억을 들고 있으면 새 몸으로 목표에 가는 데 오히려 방해가 됐어요.</p></div><div><b>나의 성공을 맞히기</b><p>자기 성공과 실패를 구분하는 점수는 밖에서 지켜보는 별도 AI보다 낮았어요.</p></div></div></div></section>
-<section class="slide" data-edition="ko" data-title="심리적 자기" aria-label="PDF 23쪽 · 심리적 자기" inert><div class="inner">
-<p class="lab">3단계 · 기억 조건별 자기 몸 구분</p>
-<h2 class="t2">같은 몸이 자리를 바꿨을 때</h2>
-
-<div class="hb f">
-<div class="hr me"><span>자기 기억</span><div class="b"><i style="width:79%"></i></div><span class="v">0.790</span></div>
-<div class="hr"><span>기억 없음</span><div class="b"><i style="width:68.4%"></i></div><span class="v">0.684</span></div>
-<div class="hr"><span>남의 기억</span><div class="b"><i style="width:60.9%"></i></div><span class="v">0.609</span></div>
-</div>
-<p class="cap f" style="margin-top:12px">위치가 바뀐 뒤 나와 남을 구분한 정확도.</p>
-<p class="sub f">자기 기억을 쓴 경우 <b>79.0%</b>, 기억이 없으면 68.4%, 상대의 기억을 쓰면 60.9%였어요.</p>
-</div></section>
+<section class="slide" data-edition="ko" data-title="심리적 자기" aria-label="PDF 23쪽 · 심리적 자기" inert><div class="inner"><h2 class="t2">누구의 기억을 넣어 볼까?</h2>
+<p class="sub trial-hint">몸은 그대로고 자리만 바뀌었어요. 이전에 저장한 기억을 바꿔 보세요.</p>
+<div class="trial">
+<div class="trial-choices" role="group" aria-label="실험 조건"><button class="trial-choice" type="button" data-choice="0" aria-pressed="true">자기 기억</button><button class="trial-choice" type="button" data-choice="1" aria-pressed="false">기억 없음</button><button class="trial-choice" type="button" data-choice="2" aria-pressed="false">상대의 기억</button></div>
+<div class="trial-results" aria-live="polite"><div class="trial-panel" data-panel="0"><div class="trial-row">
+<span>자기 몸 구분</span><strong class="trial-value">79.0%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:79.00%"></i></div>
+</div><div class="trial-row">
+<span>목표 도달</span><strong class="trial-value">39.0%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:39.00%"></i></div>
+</div></div><div class="trial-panel" data-panel="1" hidden><div class="trial-row">
+<span>자기 몸 구분</span><strong class="trial-value">68.4%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:68.40%"></i></div>
+</div><div class="trial-row">
+<span>목표 도달</span><strong class="trial-value">36.3%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:36.30%"></i></div>
+</div></div><div class="trial-panel" data-panel="2" hidden><div class="trial-row">
+<span>자기 몸 구분</span><strong class="trial-value">60.9%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:60.90%"></i></div>
+</div><div class="trial-row">
+<span>목표 도달</span><strong class="trial-value">26.6%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:26.60%"></i></div>
+</div></div></div>
+<p class="cap trial-note">3단계 · 표 19 · 몸 자체가 바뀐 실험에서는 자기 기억을 쓰면 기억이 없을 때보다 도달 성공률이 9.8%p 낮았어요.</p>
+</div></div></section>
 <section class="slide" data-edition="ko" data-title="두 층 이론" aria-label="PDF 24쪽 · 두 층 이론" inert><div class="inner"><p class="lab">3부 · 결론</p><h2 class="t1">두 층 이론</h2><p class="sub">내 행동을 알아보는 일과 내 판단을 점검하는 일은 어떻게 다를까?</p></div></section>
 <section class="slide" data-edition="ko" data-title="두 층" aria-label="PDF 25쪽 · 두 층" inert><div class="inner">
 <p class="lab">결론</p>
@@ -206,13 +350,163 @@ rt{font-size:.52em;font-weight:500;color:var(--self);letter-spacing:0}
 <section class="slide" data-edition="ja" aria-label="PDF 16ページ · 実験の結果" inert><div class="inner"><p class="lab"><ruby>第<rp>（</rp><rt>だい</rt><rp>）</rp></ruby>2<ruby>部<rp>（</rp><rt>ぶ</rt><rp>）</rp></ruby> ・ <ruby>結果<rp>（</rp><rt>けっか</rt><rp>）</rp></ruby></p><h1 class="t1"><ruby>実験<rp>（</rp><rt>じっけん</rt><rp>）</rp></ruby>の<ruby>結果<rp>（</rp><rt>けっか</rt><rp>）</rp></ruby></h1><p class="sub"><ruby>三<rp>（</rp><rt>みっ</rt><rp>）</rp></ruby>つの<ruby>段階<rp>（</rp><rt>だんかい</rt><rp>）</rp></ruby>を<ruby>順<rp>（</rp><rt>じゅん</rt><rp>）</rp></ruby>に<ruby>見<rp>（</rp><rt>み</rt><rp>）</rp></ruby>ていきます。</p></div></section>
 <section class="slide" data-edition="ja" aria-label="PDF 17ページ · 第1段階の代表比較では高次思考が基準を超えた" inert><div class="inner"><h2 class="t2"><ruby>第<rp>（</rp><rt>だい</rt><rp>）</rp></ruby>1<ruby>段階<rp>（</rp><rt>だんかい</rt><rp>）</rp></ruby>の<ruby>代表<rp>（</rp><rt>だいひょう</rt><rp>）</rp></ruby><ruby>比較<rp>（</rp><rt>ひかく</rt><rp>）</rp></ruby>では<ruby>高次思考<rp>（</rp><rt>こうじしこう</rt><rp>）</rp></ruby>が<ruby>基準<rp>（</rp><rt>きじゅん</rt><rp>）</rp></ruby>を<ruby>超<rp>（</rp><rt>こ</rt><rp>）</rp></ruby>えた</h2><p class="sub"><ruby>進化<rp>（</rp><rt>しんか</rt><rp>）</rp></ruby>の<ruby>実験<rp>（</rp><rt>じっけん</rt><rp>）</rp></ruby>では、<ruby>成績<rp>（</rp><rt>せいせき</rt><rp>）</rp></ruby>の<ruby>良<rp>（</rp><rt>よ</rt><rp>）</rp></ruby>い<ruby>親<rp>（</rp><rt>おや</rt><rp>）</rp></ruby>を<ruby>選<rp>（</rp><rt>えら</rt><rp>）</rp></ruby>んでも、<ruby>新<rp>（</rp><rt>あたら</rt><rp>）</rp></ruby>しい<ruby>体<rp>（</rp><rt>からだ</rt><rp>）</rp></ruby>の<ruby>動<rp>（</rp><rt>うご</rt><rp>）</rp></ruby>きを<ruby>予想<rp>（</rp><rt>よそう</rt><rp>）</rp></ruby>する<ruby>力<rp>（</rp><rt>ちから</rt><rp>）</rp></ruby>は<ruby>基準<rp>（</rp><rt>きじゅん</rt><rp>）</rp></ruby>ほど<ruby>伸<rp>（</rp><rt>の</rt><rp>）</rp></ruby>びませんでした。</p></div></section>
 <section class="slide" data-edition="ja" aria-label="PDF 18ページ · 自己モデルと相手とのやりとり" inert><div class="inner"><h2 class="t2"><ruby>自己<rp>（</rp><rt>じこ</rt><rp>）</rp></ruby>モデルと<ruby>相手<rp>（</rp><rt>あいて</rt><rp>）</rp></ruby>とのやりとり</h2><div class="cards"><div><b><ruby>自己<rp>（</rp><rt>じこ</rt><rp>）</rp></ruby>モデル</b><p><ruby>新<rp>（</rp><rt>あたら</rt><rp>）</rp></ruby>しい<ruby>体<rp>（</rp><rt>からだ</rt><rp>）</rp></ruby>で<ruby>目標<rp>（</rp><rt>もくひょう</rt><rp>）</rp></ruby>に<ruby>届<rp>（</rp><rt>とど</rt><rp>）</rp></ruby>く<ruby>成績<rp>（</rp><rt>せいせき</rt><rp>）</rp></ruby>は、MLPで2.2ポイント、GRUで7.3ポイント<ruby>上<rp>（</rp><rt>あ</rt><rp>）</rp></ruby>がりました。GRUでは<ruby>基準<rp>（</rp><rt>きじゅん</rt><rp>）</rp></ruby>を<ruby>超<rp>（</rp><rt>こ</rt><rp>）</rp></ruby>えました。</p></div><div><b><ruby>社会的形成<rp>（</rp><rt>しゃかいてきけいせい</rt><rp>）</rp></ruby></b><p><ruby>反応<rp>（</rp><rt>はんのう</rt><rp>）</rp></ruby>する<ruby>相手<rp>（</rp><rt>あいて</rt><rp>）</rp></ruby>との<ruby>経験<rp>（</rp><rt>けいけん</rt><rp>）</rp></ruby>は<ruby>協力<rp>（</rp><rt>きょうりょく</rt><rp>）</rp></ruby>に<ruby>役立<rp>（</rp><rt>やくだ</rt><rp>）</rp></ruby>ちました。<ruby>自分<rp>（</rp><rt>じぶん</rt><rp>）</rp></ruby>の<ruby>体<rp>（</rp><rt>からだ</rt><rp>）</rp></ruby>を<ruby>見分<rp>（</rp><rt>みわ</rt><rp>）</rp></ruby>ける<ruby>成績<rp>（</rp><rt>せいせき</rt><rp>）</rp></ruby>は<ruby>上<rp>（</rp><rt>あ</rt><rp>）</rp></ruby>がりませんでした。</p></div></div></div></section>
-<section class="slide" data-edition="ja" aria-label="PDF 19ページ · 自信を使って見直す" inert><div class="inner"><div class="num blue jp-number">+0.092</div><h2 class="t2"><ruby>自信<rp>（</rp><rt>じしん</rt><rp>）</rp></ruby>を<ruby>使<rp>（</rp><rt>つか</rt><rp>）</rp></ruby>って<ruby>見直<rp>（</rp><rt>みなお</rt><rp>）</rp></ruby>す</h2><p class="sub"><ruby>外<rp>（</rp><rt>そと</rt><rp>）</rp></ruby>からの<ruby>手<rp>（</rp><rt>て</rt><rp>）</rp></ruby>がかりで<ruby>選<rp>（</rp><rt>えら</rt><rp>）</rp></ruby>ぶ<ruby>方法<rp>（</rp><rt>ほうほう</rt><rp>）</rp></ruby>と<ruby>比<rp>（</rp><rt>くら</rt><rp>）</rp></ruby>べて、<ruby>見直<rp>（</rp><rt>みなお</rt><rp>）</rp></ruby>し100<ruby>件<rp>（</rp><rt>けん</rt><rp>）</rp></ruby>あたり<ruby>純粋<rp>（</rp><rt>じゅんすい</rt><rp>）</rp></ruby>に<ruby>直<rp>（</rp><rt>なお</rt><rp>）</rp></ruby>したミスが9.2<ruby>件<rp>（</rp><rt>けん</rt><rp>）</rp></ruby><ruby>増<rp>（</rp><rt>ふ</rt><rp>）</rp></ruby>えました。</p><div class="cards"><div><b><ruby>創発<rp>（</rp><rt>そうはつ</rt><rp>）</rp></ruby>の<ruby>結果<rp>（</rp><rt>けっか</rt><rp>）</rp></ruby></b><p><ruby>全部<rp>（</rp><rt>ぜんぶ</rt><rp>）</rp></ruby>を<ruby>組<rp>（</rp><rt>く</rt><rp>）</rp></ruby>み<ruby>合<rp>（</rp><rt>あ</rt><rp>）</rp></ruby>わせても、<ruby>個別<rp>（</rp><rt>こべつ</rt><rp>）</rp></ruby>の<ruby>効果<rp>（</rp><rt>こうか</rt><rp>）</rp></ruby>を<ruby>足<rp>（</rp><rt>た</rt><rp>）</rp></ruby>した<ruby>以上<rp>（</rp><rt>いじょう</rt><rp>）</rp></ruby>の<ruby>効果<rp>（</rp><rt>こうか</rt><rp>）</rp></ruby>は<ruby>確認<rp>（</rp><rt>かくにん</rt><rp>）</rp></ruby>できませんでした。</p></div></div></div></section>
+<section class="slide" data-edition="ja" aria-label="PDF 19ページ · 自信を使って見直す" inert><div class="inner"><h2 class="t2">どの<ruby>答<rp>（</rp><rt>こた</rt><rp>）</rp></ruby>えを<ruby>見直<rp>（</rp><rt>みなお</rt><rp>）</rp></ruby>す？</h2>
+<p class="sub trial-hint"><ruby>答<rp>（</rp><rt>こた</rt><rp>）</rp></ruby>え100<ruby>件<rp>（</rp><rt>けん</rt><rp>）</rp></ruby>のうち25<ruby>件<rp>（</rp><rt>けん</rt><rp>）</rp></ruby>だけ<ruby>見直<rp>（</rp><rt>みなお</rt><rp>）</rp></ruby>すとき、<ruby>選<rp>（</rp><rt>えら</rt><rp>）</rp></ruby>び<ruby>方<rp>（</rp><rt>かた</rt><rp>）</rp></ruby>を<ruby>変<rp>（</rp><rt>か</rt><rp>）</rp></ruby>えてみましょう。</p>
+<div class="trial">
+<div class="trial-choices" role="group" aria-label="実験条件"><button class="trial-choice" type="button" data-choice="0" aria-pressed="true"><ruby>自分<rp>（</rp><rt>じぶん</rt><rp>）</rp></ruby>の<ruby>自信<rp>（</rp><rt>じしん</rt><rp>）</rp></ruby></button><button class="trial-choice" type="button" data-choice="1" aria-pressed="false"><ruby>外<rp>（</rp><rt>そと</rt><rp>）</rp></ruby>からの<ruby>手<rp>（</rp><rt>て</rt><rp>）</rp></ruby>がかり</button><button class="trial-choice" type="button" data-choice="2" aria-pressed="false"><ruby>無作為<rp>（</rp><rt>むさくい</rt><rp>）</rp></ruby></button><button class="trial-choice" type="button" data-choice="3" aria-pressed="false"><ruby>自信<rp>（</rp><rt>じしん</rt><rp>）</rp></ruby>を<ruby>入<rp>（</rp><rt>い</rt><rp>）</rp></ruby>れ<ruby>替<rp>（</rp><rt>か</rt><rp>）</rp></ruby>える</button></div>
+<div class="trial-results" aria-live="polite"><div class="trial-panel" data-panel="0"><div class="trial-row">
+<span><ruby>見直<rp>（</rp><rt>みなお</rt><rp>）</rp></ruby>し100<ruby>件<rp>（</rp><rt>けん</rt><rp>）</rp></ruby>あたりの<ruby>純修正<rp>（</rp><rt>じゅんしゅうせい</rt><rp>）</rp></ruby></span><strong class="trial-value">+7.8</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="" style="--start:50.00%;--width:19.50%"></i></div>
+</div><div class="trial-row">
+<span><ruby>最終正確度<rp>（</rp><rt>さいしゅうせいかくど</rt><rp>）</rp></ruby></span><strong class="trial-value">83.0%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:83.00%"></i></div>
+</div></div><div class="trial-panel" data-panel="1" hidden><div class="trial-row">
+<span><ruby>見直<rp>（</rp><rt>みなお</rt><rp>）</rp></ruby>し100<ruby>件<rp>（</rp><rt>けん</rt><rp>）</rp></ruby>あたりの<ruby>純修正<rp>（</rp><rt>じゅんしゅうせい</rt><rp>）</rp></ruby></span><strong class="trial-value lower">−1.4</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="lower" style="--start:46.50%;--width:3.50%"></i></div>
+</div><div class="trial-row">
+<span><ruby>最終正確度<rp>（</rp><rt>さいしゅうせいかくど</rt><rp>）</rp></ruby></span><strong class="trial-value">80.7%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:80.70%"></i></div>
+</div></div><div class="trial-panel" data-panel="2" hidden><div class="trial-row">
+<span><ruby>見直<rp>（</rp><rt>みなお</rt><rp>）</rp></ruby>し100<ruby>件<rp>（</rp><rt>けん</rt><rp>）</rp></ruby>あたりの<ruby>純修正<rp>（</rp><rt>じゅんしゅうせい</rt><rp>）</rp></ruby></span><strong class="trial-value">+2.3</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="" style="--start:50.00%;--width:5.75%"></i></div>
+</div><div class="trial-row">
+<span><ruby>最終正確度<rp>（</rp><rt>さいしゅうせいかくど</rt><rp>）</rp></ruby></span><strong class="trial-value">81.6%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:81.60%"></i></div>
+</div></div><div class="trial-panel" data-panel="3" hidden><div class="trial-row">
+<span><ruby>見直<rp>（</rp><rt>みなお</rt><rp>）</rp></ruby>し100<ruby>件<rp>（</rp><rt>けん</rt><rp>）</rp></ruby>あたりの<ruby>純修正<rp>（</rp><rt>じゅんしゅうせい</rt><rp>）</rp></ruby></span><strong class="trial-value lower">−19.9</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="lower" style="--start:0.25%;--width:49.75%"></i></div>
+</div><div class="trial-row">
+<span><ruby>最終正確度<rp>（</rp><rt>さいしゅうせいかくど</rt><rp>）</rp></ruby></span><strong class="trial-value">76.1%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:76.10%"></i></div>
+</div></div></div>
+<p class="cap trial-note"><ruby>第<rp>（</rp><rt>だい</rt><rp>）</rp></ruby>1<ruby>段階<rp>（</rp><rt>だんかい</rt><rp>）</rp></ruby>・<ruby>表<rp>（</rp><rt>ひょう</rt><rp>）</rp></ruby>13。<ruby>最初<rp>（</rp><rt>さいしょ</rt><rp>）</rp></ruby>の<ruby>正確度<rp>（</rp><rt>せいかくど</rt><rp>）</rp></ruby>は81.0％。<ruby>純修正<rp>（</rp><rt>じゅんしゅうせい</rt><rp>）</rp></ruby>は<ruby>直<rp>（</rp><rt>なお</rt><rp>）</rp></ruby>した<ruby>誤答<rp>（</rp><rt>ごとう</rt><rp>）</rp></ruby>から、<ruby>誤<rp>（</rp><rt>あやま</rt><rp>）</rp></ruby>って<ruby>変<rp>（</rp><rt>か</rt><rp>）</rp></ruby>えた<ruby>正答<rp>（</rp><rt>せいとう</rt><rp>）</rp></ruby>を<ruby>引<rp>（</rp><rt>ひ</rt><rp>）</rp></ruby>いた<ruby>数<rp>（</rp><rt>かず</rt><rp>）</rp></ruby>です。</p>
+</div></div></section>
 <section class="slide" data-edition="ja" aria-label="PDF 20ページ · 数字の表し方を変えても" inert><div class="inner"><h2 class="t2"><ruby>数字<rp>（</rp><rt>すうじ</rt><rp>）</rp></ruby>の<ruby>表<rp>（</rp><rt>あらわ</rt><rp>）</rp></ruby>し<ruby>方<rp>（</rp><rt>かた</rt><rp>）</rp></ruby>を<ruby>変<rp>（</rp><rt>か</rt><rp>）</rp></ruby>えても</h2><p class="sub"><ruby>創発<rp>（</rp><rt>そうはつ</rt><rp>）</rp></ruby>の<ruby>結果<rp>（</rp><rt>けっか</rt><rp>）</rp></ruby>を<ruby>二<rp>（</rp><rt>ふた</rt><rp>）</rp></ruby>つの<ruby>尺度<rp>（</rp><rt>しゃくど</rt><rp>）</rp></ruby>で<ruby>確認<rp>（</rp><rt>かくにん</rt><rp>）</rp></ruby>しました。どちらで<ruby>見<rp>（</rp><rt>み</rt><rp>）</rp></ruby>ても、<ruby>組<rp>（</rp><rt>く</rt><rp>）</rp></ruby>み<ruby>合<rp>（</rp><rt>あ</rt><rp>）</rp></ruby>わせによる<ruby>上乗<rp>（</rp><rt>うわの</rt><rp>）</rp></ruby>せはほぼゼロでした。</p></div></section>
-<section class="slide" data-edition="ja" aria-label="PDF 21ページ · 16通りに同じ課題を出す" inert><div class="inner"><h2 class="t2">16<ruby>通<rp>（</rp><rt>とお</rt><rp>）</rp></ruby>りに<ruby>同<rp>（</rp><rt>おな</rt><rp>）</rp></ruby>じ<ruby>課題<rp>（</rp><rt>かだい</rt><rp>）</rp></ruby>を<ruby>出<rp>（</rp><rt>だ</rt><rp>）</rp></ruby>す</h2><p class="sub"><ruby>進化<rp>（</rp><rt>しんか</rt><rp>）</rp></ruby>、<ruby>自己<rp>（</rp><rt>じこ</rt><rp>）</rp></ruby>モデル、<ruby>相手<rp>（</rp><rt>あいて</rt><rp>）</rp></ruby>とのやりとり、<ruby>高次思考<rp>（</rp><rt>こうじしこう</rt><rp>）</rp></ruby>をそれぞれオン・オフにし、<ruby>四<rp>（</rp><rt>よっ</rt><rp>）</rp></ruby>つの<ruby>共通課題<rp>（</rp><rt>きょうつうかだい</rt><rp>）</rp></ruby>で<ruby>比<rp>（</rp><rt>くら</rt><rp>）</rp></ruby>べました。</p></div></section>
+<section class="slide" data-edition="ja" aria-label="PDF 21ページ · 16通りに同じ課題を出す" inert><div class="inner"><h2 class="t2">オンにする<ruby>条件<rp>（</rp><rt>じょうけん</rt><rp>）</rp></ruby>を<ruby>変<rp>（</rp><rt>か</rt><rp>）</rp></ruby>えると？</h2>
+<p class="sub trial-hint"><ruby>組<rp>（</rp><rt>く</rt><rp>）</rp></ruby>み<ruby>合<rp>（</rp><rt>あ</rt><rp>）</rp></ruby>わせを<ruby>選<rp>（</rp><rt>えら</rt><rp>）</rp></ruby>び、<ruby>四<rp>（</rp><rt>よっ</rt><rp>）</rp></ruby>つの<ruby>課題<rp>（</rp><rt>かだい</rt><rp>）</rp></ruby>を<ruby>比<rp>（</rp><rt>くら</rt><rp>）</rp></ruby>べましょう。</p>
+<div class="trial">
+<div class="trial-choices" role="group" aria-label="実験条件"><button class="trial-choice" type="button" data-choice="0" aria-pressed="true"><ruby>全部<rp>（</rp><rt>ぜんぶ</rt><rp>）</rp></ruby>オフ</button><button class="trial-choice" type="button" data-choice="1" aria-pressed="false"><ruby>進化<rp>（</rp><rt>しんか</rt><rp>）</rp></ruby>だけ</button><button class="trial-choice" type="button" data-choice="2" aria-pressed="false"><ruby>自己<rp>（</rp><rt>じこ</rt><rp>）</rp></ruby>モデルだけ</button><button class="trial-choice" type="button" data-choice="3" aria-pressed="false"><ruby>相互作用<rp>（</rp><rt>そうごさよう</rt><rp>）</rp></ruby>だけ</button><button class="trial-choice" type="button" data-choice="4" aria-pressed="false"><ruby>高次思考<rp>（</rp><rt>こうじしこう</rt><rp>）</rp></ruby>だけ</button><button class="trial-choice" type="button" data-choice="5" aria-pressed="false"><ruby>全部<rp>（</rp><rt>ぜんぶ</rt><rp>）</rp></ruby>オン</button></div>
+<div class="trial-results" aria-live="polite"><div class="trial-panel" data-panel="0"><div class="trial-row">
+<span><ruby>自他<rp>（</rp><rt>じた</rt><rp>）</rp></ruby>の<ruby>区別<rp>（</rp><rt>くべつ</rt><rp>）</rp></ruby></span><strong class="trial-value">81.5%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:81.50%"></i></div>
+</div><div class="trial-row">
+<span><ruby>目標<rp>（</rp><rt>もくひょう</rt><rp>）</rp></ruby>への<ruby>到達<rp>（</rp><rt>とうたつ</rt><rp>）</rp></ruby></span><strong class="trial-value">27.7%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:27.70%"></i></div>
+</div><div class="trial-row">
+<span><ruby>誤<rp>（</rp><rt>あやま</rt><rp>）</rp></ruby>りの<ruby>修正<rp>（</rp><rt>しゅうせい</rt><rp>）</rp></ruby></span><strong class="trial-value">+5.9</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="" style="--start:50.00%;--width:14.75%"></i></div>
+</div><div class="trial-row">
+<span><ruby>協力<rp>（</rp><rt>きょうりょく</rt><rp>）</rp></ruby>の<ruby>成功<rp>（</rp><rt>せいこう</rt><rp>）</rp></ruby></span><strong class="trial-value">22.9%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:22.90%"></i></div>
+</div></div><div class="trial-panel" data-panel="1" hidden><div class="trial-row">
+<span><ruby>自他<rp>（</rp><rt>じた</rt><rp>）</rp></ruby>の<ruby>区別<rp>（</rp><rt>くべつ</rt><rp>）</rp></ruby></span><strong class="trial-value">81.4%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:81.40%"></i></div>
+</div><div class="trial-row">
+<span><ruby>目標<rp>（</rp><rt>もくひょう</rt><rp>）</rp></ruby>への<ruby>到達<rp>（</rp><rt>とうたつ</rt><rp>）</rp></ruby></span><strong class="trial-value">27.7%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:27.70%"></i></div>
+</div><div class="trial-row">
+<span><ruby>誤<rp>（</rp><rt>あやま</rt><rp>）</rp></ruby>りの<ruby>修正<rp>（</rp><rt>しゅうせい</rt><rp>）</rp></ruby></span><strong class="trial-value">+5.7</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="" style="--start:50.00%;--width:14.25%"></i></div>
+</div><div class="trial-row">
+<span><ruby>協力<rp>（</rp><rt>きょうりょく</rt><rp>）</rp></ruby>の<ruby>成功<rp>（</rp><rt>せいこう</rt><rp>）</rp></ruby></span><strong class="trial-value">22.9%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:22.90%"></i></div>
+</div></div><div class="trial-panel" data-panel="2" hidden><div class="trial-row">
+<span><ruby>自他<rp>（</rp><rt>じた</rt><rp>）</rp></ruby>の<ruby>区別<rp>（</rp><rt>くべつ</rt><rp>）</rp></ruby></span><strong class="trial-value">80.5%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:80.50%"></i></div>
+</div><div class="trial-row">
+<span><ruby>目標<rp>（</rp><rt>もくひょう</rt><rp>）</rp></ruby>への<ruby>到達<rp>（</rp><rt>とうたつ</rt><rp>）</rp></ruby></span><strong class="trial-value">27.8%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:27.80%"></i></div>
+</div><div class="trial-row">
+<span><ruby>誤<rp>（</rp><rt>あやま</rt><rp>）</rp></ruby>りの<ruby>修正<rp>（</rp><rt>しゅうせい</rt><rp>）</rp></ruby></span><strong class="trial-value">+5.9</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="" style="--start:50.00%;--width:14.75%"></i></div>
+</div><div class="trial-row">
+<span><ruby>協力<rp>（</rp><rt>きょうりょく</rt><rp>）</rp></ruby>の<ruby>成功<rp>（</rp><rt>せいこう</rt><rp>）</rp></ruby></span><strong class="trial-value">22.8%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:22.80%"></i></div>
+</div></div><div class="trial-panel" data-panel="3" hidden><div class="trial-row">
+<span><ruby>自他<rp>（</rp><rt>じた</rt><rp>）</rp></ruby>の<ruby>区別<rp>（</rp><rt>くべつ</rt><rp>）</rp></ruby></span><strong class="trial-value">79.7%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:79.70%"></i></div>
+</div><div class="trial-row">
+<span><ruby>目標<rp>（</rp><rt>もくひょう</rt><rp>）</rp></ruby>への<ruby>到達<rp>（</rp><rt>とうたつ</rt><rp>）</rp></ruby></span><strong class="trial-value">27.7%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:27.70%"></i></div>
+</div><div class="trial-row">
+<span><ruby>誤<rp>（</rp><rt>あやま</rt><rp>）</rp></ruby>りの<ruby>修正<rp>（</rp><rt>しゅうせい</rt><rp>）</rp></ruby></span><strong class="trial-value">+5.6</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="" style="--start:50.00%;--width:14.00%"></i></div>
+</div><div class="trial-row">
+<span><ruby>協力<rp>（</rp><rt>きょうりょく</rt><rp>）</rp></ruby>の<ruby>成功<rp>（</rp><rt>せいこう</rt><rp>）</rp></ruby></span><strong class="trial-value">24.2%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:24.20%"></i></div>
+</div></div><div class="trial-panel" data-panel="4" hidden><div class="trial-row">
+<span><ruby>自他<rp>（</rp><rt>じた</rt><rp>）</rp></ruby>の<ruby>区別<rp>（</rp><rt>くべつ</rt><rp>）</rp></ruby></span><strong class="trial-value">81.6%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:81.60%"></i></div>
+</div><div class="trial-row">
+<span><ruby>目標<rp>（</rp><rt>もくひょう</rt><rp>）</rp></ruby>への<ruby>到達<rp>（</rp><rt>とうたつ</rt><rp>）</rp></ruby></span><strong class="trial-value">27.7%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:27.70%"></i></div>
+</div><div class="trial-row">
+<span><ruby>誤<rp>（</rp><rt>あやま</rt><rp>）</rp></ruby>りの<ruby>修正<rp>（</rp><rt>しゅうせい</rt><rp>）</rp></ruby></span><strong class="trial-value">+15.9</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="" style="--start:50.00%;--width:39.75%"></i></div>
+</div><div class="trial-row">
+<span><ruby>協力<rp>（</rp><rt>きょうりょく</rt><rp>）</rp></ruby>の<ruby>成功<rp>（</rp><rt>せいこう</rt><rp>）</rp></ruby></span><strong class="trial-value">22.8%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:22.80%"></i></div>
+</div></div><div class="trial-panel" data-panel="5" hidden><div class="trial-row">
+<span><ruby>自他<rp>（</rp><rt>じた</rt><rp>）</rp></ruby>の<ruby>区別<rp>（</rp><rt>くべつ</rt><rp>）</rp></ruby></span><strong class="trial-value">78.4%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:78.40%"></i></div>
+</div><div class="trial-row">
+<span><ruby>目標<rp>（</rp><rt>もくひょう</rt><rp>）</rp></ruby>への<ruby>到達<rp>（</rp><rt>とうたつ</rt><rp>）</rp></ruby></span><strong class="trial-value">27.7%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:27.70%"></i></div>
+</div><div class="trial-row">
+<span><ruby>誤<rp>（</rp><rt>あやま</rt><rp>）</rp></ruby>りの<ruby>修正<rp>（</rp><rt>しゅうせい</rt><rp>）</rp></ruby></span><strong class="trial-value">+15.1</strong>
+<div class="trial-track signed" aria-hidden="true"><i class="" style="--start:50.00%;--width:37.75%"></i></div>
+</div><div class="trial-row">
+<span><ruby>協力<rp>（</rp><rt>きょうりょく</rt><rp>）</rp></ruby>の<ruby>成功<rp>（</rp><rt>せいこう</rt><rp>）</rp></ruby></span><strong class="trial-value">24.0%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:24.00%"></i></div>
+</div></div></div>
+<p class="cap trial-note"><ruby>第<rp>（</rp><rt>だい</rt><rp>）</rp></ruby>2<ruby>段階<rp>（</rp><rt>だんかい</rt><rp>）</rp></ruby>・<ruby>表<rp>（</rp><rt>ひょう</rt><rp>）</rp></ruby>16。16<ruby>通<rp>（</rp><rt>とお</rt><rp>）</rp></ruby>りのうち<ruby>代表的<rp>（</rp><rt>だいひょうてき</rt><rp>）</rp></ruby>な6<ruby>通<rp>（</rp><rt>とお</rt><rp>）</rp></ruby>り。<ruby>誤<rp>（</rp><rt>あやま</rt><rp>）</rp></ruby>りの<ruby>修正<rp>（</rp><rt>しゅうせい</rt><rp>）</rp></ruby>は<ruby>見直<rp>（</rp><rt>みなお</rt><rp>）</rp></ruby>し100<ruby>件<rp>（</rp><rt>けん</rt><rp>）</rp></ruby>あたりです。</p>
+</div></div></section>
 <section class="slide" data-edition="ja" aria-label="PDF 22ページ · 全部オフでも自分の体を見分けた" inert><div class="inner"><div class="num blue jp-number">81.5%</div><h2 class="t2"><ruby>全部<rp>（</rp><rt>ぜんぶ</rt><rp>）</rp></ruby>オフでも<ruby>自分<rp>（</rp><rt>じぶん</rt><rp>）</rp></ruby>の<ruby>体<rp>（</rp><rt>からだ</rt><rp>）</rp></ruby>を<ruby>見分<rp>（</rp><rt>みわ</rt><rp>）</rp></ruby>けた</h2><p class="sub"><ruby>高次思考<rp>（</rp><rt>こうじしこう</rt><rp>）</rp></ruby>がはっきり<ruby>改善<rp>（</rp><rt>かいぜん</rt><rp>）</rp></ruby>したのは<ruby>誤<rp>（</rp><rt>あやま</rt><rp>）</rp></ruby>りを<ruby>直<rp>（</rp><rt>なお</rt><rp>）</rp></ruby>す<ruby>課題<rp>（</rp><rt>かだい</rt><rp>）</rp></ruby>です。<ruby>体<rp>（</rp><rt>からだ</rt><rp>）</rp></ruby>を<ruby>見分<rp>（</rp><rt>みわ</rt><rp>）</rp></ruby>ける<ruby>力<rp>（</rp><rt>ちから</rt><rp>）</rp></ruby>は、<ruby>仕組<rp>（</rp><rt>しく</rt><rp>）</rp></ruby>みを<ruby>全部<rp>（</rp><rt>ぜんぶ</rt><rp>）</rp></ruby>オフにしても<ruby>残<rp>（</rp><rt>のこ</rt><rp>）</rp></ruby>りました。</p></div></section>
-<section class="slide" data-edition="ja" aria-label="PDF 23ページ · 自分の指令を隠すと？" inert><div class="inner"><h2 class="t2"><ruby>自分<rp>（</rp><rt>じぶん</rt><rp>）</rp></ruby>の<ruby>指令<rp>（</rp><rt>しれい</rt><rp>）</rp></ruby>を<ruby>隠<rp>（</rp><rt>かく</rt><rp>）</rp></ruby>すと？</h2><div class="cards"><div><b>81.6％</b><p><ruby>指令<rp>（</rp><rt>しれい</rt><rp>）</rp></ruby>と<ruby>両方<rp>（</rp><rt>りょうほう</rt><rp>）</rp></ruby>の<ruby>動<rp>（</rp><rt>うご</rt><rp>）</rp></ruby>きが<ruby>見<rp>（</rp><rt>み</rt><rp>）</rp></ruby>える<ruby>状態<rp>（</rp><rt>じょうたい</rt><rp>）</rp></ruby>。</p></div><div><b>49.9％</b><p><ruby>指令<rp>（</rp><rt>しれい</rt><rp>）</rp></ruby>を<ruby>消<rp>（</rp><rt>け</rt><rp>）</rp></ruby>して<ruby>学習<rp>（</rp><rt>がくしゅう</rt><rp>）</rp></ruby>させると、<ruby>当<rp>（</rp><rt>あ</rt><rp>）</rp></ruby>てずっぽうと<ruby>同<rp>（</rp><rt>おな</rt><rp>）</rp></ruby>じくらいに。</p></div><div><b>81.6％</b><p><ruby>学習<rp>（</rp><rt>がくしゅう</rt><rp>）</rp></ruby><ruby>済<rp>（</rp><rt>ず</rt><rp>）</rp></ruby>みのAIで<ruby>試験中<rp>（</rp><rt>しけんちゅう</rt><rp>）</rp></ruby>に<ruby>指令<rp>（</rp><rt>しれい</rt><rp>）</rp></ruby>を<ruby>隠<rp>（</rp><rt>かく</rt><rp>）</rp></ruby>し、その<ruby>後<rp>（</rp><rt>ご</rt><rp>）</rp></ruby>に<ruby>再<rp>（</rp><rt>ふたた</rt><rp>）</rp></ruby>び<ruby>見<rp>（</rp><rt>み</rt><rp>）</rp></ruby>せると<ruby>元<rp>（</rp><rt>もと</rt><rp>）</rp></ruby>に<ruby>戻<rp>（</rp><rt>もど</rt><rp>）</rp></ruby>りました。</p></div></div></div></section>
+<section class="slide" data-edition="ja" aria-label="PDF 23ページ · 自分の指令を隠すと？" inert><div class="inner"><h2 class="t2"><ruby>指令<rp>（</rp><rt>しれい</rt><rp>）</rp></ruby>を<ruby>切<rp>（</rp><rt>き</rt><rp>）</rp></ruby>って、つなぎ<ruby>直<rp>（</rp><rt>なお</rt><rp>）</rp></ruby>す。</h2>
+<p class="sub trial-hint">AIが<ruby>自分<rp>（</rp><rt>じぶん</rt><rp>）</rp></ruby>の<ruby>指令<rp>（</rp><rt>しれい</rt><rp>）</rp></ruby>を<ruby>見<rp>（</rp><rt>み</rt><rp>）</rp></ruby>られるかで、<ruby>自分<rp>（</rp><rt>じぶん</rt><rp>）</rp></ruby>の<ruby>体<rp>（</rp><rt>からだ</rt><rp>）</rp></ruby>を<ruby>見分<rp>（</rp><rt>みわ</rt><rp>）</rp></ruby>ける<ruby>正確度<rp>（</rp><rt>せいかくど</rt><rp>）</rp></ruby>が<ruby>変<rp>（</rp><rt>か</rt><rp>）</rp></ruby>わります。</p>
+<div class="trial">
+<div class="trial-choices" role="group" aria-label="実験条件"><button class="trial-choice" type="button" data-choice="0" aria-pressed="true"><ruby>指令<rp>（</rp><rt>しれい</rt><rp>）</rp></ruby>あり</button><button class="trial-choice" type="button" data-choice="1" aria-pressed="false"><ruby>試験中<rp>（</rp><rt>しけんちゅう</rt><rp>）</rp></ruby>に<ruby>切<rp>（</rp><rt>き</rt><rp>）</rp></ruby>る</button><button class="trial-choice" type="button" data-choice="2" aria-pressed="false">つなぎ<ruby>直<rp>（</rp><rt>なお</rt><rp>）</rp></ruby>す</button><button class="trial-choice" type="button" data-choice="3" aria-pressed="false"><ruby>指令<rp>（</rp><rt>しれい</rt><rp>）</rp></ruby>なしで<ruby>学習<rp>（</rp><rt>がくしゅう</rt><rp>）</rp></ruby></button></div>
+<div class="trial-results" aria-live="polite"><div class="trial-panel" data-panel="0"><div class="trial-row">
+<span><ruby>自他<rp>（</rp><rt>じた</rt><rp>）</rp></ruby>の<ruby>区別<rp>（</rp><rt>くべつ</rt><rp>）</rp></ruby>の<ruby>正確度<rp>（</rp><rt>せいかくど</rt><rp>）</rp></ruby></span><strong class="trial-value">81.6%</strong>
+<div class="trial-track chance" aria-hidden="true"><i class="" style="--start:0.00%;--width:81.60%"></i></div>
+</div></div><div class="trial-panel" data-panel="1" hidden><div class="trial-row">
+<span><ruby>自他<rp>（</rp><rt>じた</rt><rp>）</rp></ruby>の<ruby>区別<rp>（</rp><rt>くべつ</rt><rp>）</rp></ruby>の<ruby>正確度<rp>（</rp><rt>せいかくど</rt><rp>）</rp></ruby></span><strong class="trial-value">47.8%</strong>
+<div class="trial-track chance" aria-hidden="true"><i class="" style="--start:0.00%;--width:47.80%"></i></div>
+</div></div><div class="trial-panel" data-panel="2" hidden><div class="trial-row">
+<span><ruby>自他<rp>（</rp><rt>じた</rt><rp>）</rp></ruby>の<ruby>区別<rp>（</rp><rt>くべつ</rt><rp>）</rp></ruby>の<ruby>正確度<rp>（</rp><rt>せいかくど</rt><rp>）</rp></ruby></span><strong class="trial-value">81.6%</strong>
+<div class="trial-track chance" aria-hidden="true"><i class="" style="--start:0.00%;--width:81.60%"></i></div>
+</div></div><div class="trial-panel" data-panel="3" hidden><div class="trial-row">
+<span><ruby>自他<rp>（</rp><rt>じた</rt><rp>）</rp></ruby>の<ruby>区別<rp>（</rp><rt>くべつ</rt><rp>）</rp></ruby>の<ruby>正確度<rp>（</rp><rt>せいかくど</rt><rp>）</rp></ruby></span><strong class="trial-value">49.9%</strong>
+<div class="trial-track chance" aria-hidden="true"><i class="" style="--start:0.00%;--width:49.90%"></i></div>
+</div></div></div>
+<p class="cap trial-note"><ruby>第<rp>（</rp><rt>だい</rt><rp>）</rp></ruby>3<ruby>段階<rp>（</rp><rt>だんかい</rt><rp>）</rp></ruby>・<ruby>表<rp>（</rp><rt>ひょう</rt><rp>）</rp></ruby>18。<ruby>点線<rp>（</rp><rt>てんせん</rt><rp>）</rp></ruby>は<ruby>二択<rp>（</rp><rt>にたく</rt><rp>）</rp></ruby>を<ruby>当<rp>（</rp><rt>あ</rt><rp>）</rp></ruby>てずっぽうで<ruby>選<rp>（</rp><rt>えら</rt><rp>）</rp></ruby>んだ<ruby>場合<rp>（</rp><rt>ばあい</rt><rp>）</rp></ruby>の50％です。</p>
+</div></div></section>
 <section class="slide" data-edition="ja" aria-label="PDF 24ページ · 記憶はいつ役に立つ？" inert><div class="inner"><h2 class="t2"><ruby>記憶<rp>（</rp><rt>きおく</rt><rp>）</rp></ruby>はいつ<ruby>役<rp>（</rp><rt>やく</rt><rp>）</rp></ruby>に<ruby>立<rp>（</rp><rt>た</rt><rp>）</rp></ruby>つ？</h2><div class="cards"><div><b><ruby>同<rp>（</rp><rt>おな</rt><rp>）</rp></ruby>じ<ruby>体<rp>（</rp><rt>からだ</rt><rp>）</rp></ruby></b><p><ruby>位置<rp>（</rp><rt>いち</rt><rp>）</rp></ruby>だけが<ruby>変<rp>（</rp><rt>か</rt><rp>）</rp></ruby>わったときは、<ruby>自分<rp>（</rp><rt>じぶん</rt><rp>）</rp></ruby>の<ruby>記憶<rp>（</rp><rt>きおく</rt><rp>）</rp></ruby>で<ruby>体<rp>（</rp><rt>からだ</rt><rp>）</rp></ruby>を<ruby>見<rp>（</rp><rt>み</rt><rp>）</rp></ruby>つけやすくなりました。</p></div><div><b><ruby>違<rp>（</rp><rt>ちが</rt><rp>）</rp></ruby>う<ruby>体<rp>（</rp><rt>からだ</rt><rp>）</rp></ruby></b><p><ruby>体<rp>（</rp><rt>からだ</rt><rp>）</rp></ruby>そのものが<ruby>変<rp>（</rp><rt>か</rt><rp>）</rp></ruby>わると、<ruby>古<rp>（</rp><rt>ふる</rt><rp>）</rp></ruby>い<ruby>記憶<rp>（</rp><rt>きおく</rt><rp>）</rp></ruby>が<ruby>目標<rp>（</rp><rt>もくひょう</rt><rp>）</rp></ruby>に<ruby>届<rp>（</rp><rt>とど</rt><rp>）</rp></ruby>く<ruby>妨<rp>（</rp><rt>さまた</rt><rp>）</rp></ruby>げになりました。</p></div><div><b><ruby>自分<rp>（</rp><rt>じぶん</rt><rp>）</rp></ruby>の<ruby>成功<rp>（</rp><rt>せいこう</rt><rp>）</rp></ruby><ruby>予測<rp>（</rp><rt>よそく</rt><rp>）</rp></ruby></b><p><ruby>成功<rp>（</rp><rt>せいこう</rt><rp>）</rp></ruby>と<ruby>失敗<rp>（</rp><rt>しっぱい</rt><rp>）</rp></ruby>を<ruby>見分<rp>（</rp><rt>みわ</rt><rp>）</rp></ruby>ける<ruby>力<rp>（</rp><rt>ちから</rt><rp>）</rp></ruby>は、<ruby>外<rp>（</rp><rt>そと</rt><rp>）</rp></ruby>から<ruby>観察<rp>（</rp><rt>かんさつ</rt><rp>）</rp></ruby>するAIより<ruby>低<rp>（</rp><rt>ひく</rt><rp>）</rp></ruby>くなりました。</p></div></div></div></section>
-<section class="slide" data-edition="ja" aria-label="PDF 25ページ · 図で比べる指令と記憶" inert><div class="inner"><h2 class="t2"><ruby>図<rp>（</rp><rt>ず</rt><rp>）</rp></ruby>で<ruby>比<rp>（</rp><rt>くら</rt><rp>）</rp></ruby>べる<ruby>指令<rp>（</rp><rt>しれい</rt><rp>）</rp></ruby>と<ruby>記憶<rp>（</rp><rt>きおく</rt><rp>）</rp></ruby></h2><div class="cards"><div><b><ruby>指令<rp>（</rp><rt>しれい</rt><rp>）</rp></ruby>の<ruby>図<rp>（</rp><rt>ず</rt><rp>）</rp></ruby></b><p><ruby>学習<rp>（</rp><rt>がくしゅう</rt><rp>）</rp></ruby><ruby>済<rp>（</rp><rt>ず</rt><rp>）</rp></ruby>みのAIで、<ruby>指令<rp>（</rp><rt>しれい</rt><rp>）</rp></ruby>を<ruby>切<rp>（</rp><rt>き</rt><rp>）</rp></ruby>ると 81.6％ → 47.8％。つなぎ<ruby>直<rp>（</rp><rt>なお</rt><rp>）</rp></ruby>すと81.6％に<ruby>回復<rp>（</rp><rt>かいふく</rt><rp>）</rp></ruby>しました。</p></div><div><b><ruby>記憶<rp>（</rp><rt>きおく</rt><rp>）</rp></ruby>の<ruby>図<rp>（</rp><rt>ず</rt><rp>）</rp></ruby></b><p><ruby>自分<rp>（</rp><rt>じぶん</rt><rp>）</rp></ruby>の<ruby>記憶<rp>（</rp><rt>きおく</rt><rp>）</rp></ruby>あり79.0％、<ruby>記憶<rp>（</rp><rt>きおく</rt><rp>）</rp></ruby>なし68.4％、<ruby>相手<rp>（</rp><rt>あいて</rt><rp>）</rp></ruby>の<ruby>記憶<rp>（</rp><rt>きおく</rt><rp>）</rp></ruby>あり60.9％でした。</p></div></div></div></section>
+<section class="slide" data-edition="ja" aria-label="PDF 25ページ · 図で比べる指令と記憶" inert><div class="inner"><h2 class="t2">だれの<ruby>記憶<rp>（</rp><rt>きおく</rt><rp>）</rp></ruby>を<ruby>使<rp>（</rp><rt>つか</rt><rp>）</rp></ruby>う？</h2>
+<p class="sub trial-hint"><ruby>体<rp>（</rp><rt>からだ</rt><rp>）</rp></ruby>は<ruby>同<rp>（</rp><rt>おな</rt><rp>）</rp></ruby>じで、<ruby>位置<rp>（</rp><rt>いち</rt><rp>）</rp></ruby>だけが<ruby>変<rp>（</rp><rt>か</rt><rp>）</rp></ruby>わりました。<ruby>前<rp>（</rp><rt>まえ</rt><rp>）</rp></ruby>に<ruby>保存<rp>（</rp><rt>ほぞん</rt><rp>）</rp></ruby>した<ruby>記憶<rp>（</rp><rt>きおく</rt><rp>）</rp></ruby>を<ruby>変<rp>（</rp><rt>か</rt><rp>）</rp></ruby>えてみましょう。</p>
+<div class="trial">
+<div class="trial-choices" role="group" aria-label="実験条件"><button class="trial-choice" type="button" data-choice="0" aria-pressed="true"><ruby>自分<rp>（</rp><rt>じぶん</rt><rp>）</rp></ruby>の<ruby>記憶<rp>（</rp><rt>きおく</rt><rp>）</rp></ruby></button><button class="trial-choice" type="button" data-choice="1" aria-pressed="false"><ruby>記憶<rp>（</rp><rt>きおく</rt><rp>）</rp></ruby>なし</button><button class="trial-choice" type="button" data-choice="2" aria-pressed="false"><ruby>相手<rp>（</rp><rt>あいて</rt><rp>）</rp></ruby>の<ruby>記憶<rp>（</rp><rt>きおく</rt><rp>）</rp></ruby></button></div>
+<div class="trial-results" aria-live="polite"><div class="trial-panel" data-panel="0"><div class="trial-row">
+<span><ruby>自他<rp>（</rp><rt>じた</rt><rp>）</rp></ruby>の<ruby>区別<rp>（</rp><rt>くべつ</rt><rp>）</rp></ruby></span><strong class="trial-value">79.0%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:79.00%"></i></div>
+</div><div class="trial-row">
+<span><ruby>目標<rp>（</rp><rt>もくひょう</rt><rp>）</rp></ruby>への<ruby>到達<rp>（</rp><rt>とうたつ</rt><rp>）</rp></ruby></span><strong class="trial-value">39.0%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:39.00%"></i></div>
+</div></div><div class="trial-panel" data-panel="1" hidden><div class="trial-row">
+<span><ruby>自他<rp>（</rp><rt>じた</rt><rp>）</rp></ruby>の<ruby>区別<rp>（</rp><rt>くべつ</rt><rp>）</rp></ruby></span><strong class="trial-value">68.4%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:68.40%"></i></div>
+</div><div class="trial-row">
+<span><ruby>目標<rp>（</rp><rt>もくひょう</rt><rp>）</rp></ruby>への<ruby>到達<rp>（</rp><rt>とうたつ</rt><rp>）</rp></ruby></span><strong class="trial-value">36.3%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:36.30%"></i></div>
+</div></div><div class="trial-panel" data-panel="2" hidden><div class="trial-row">
+<span><ruby>自他<rp>（</rp><rt>じた</rt><rp>）</rp></ruby>の<ruby>区別<rp>（</rp><rt>くべつ</rt><rp>）</rp></ruby></span><strong class="trial-value">60.9%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:60.90%"></i></div>
+</div><div class="trial-row">
+<span><ruby>目標<rp>（</rp><rt>もくひょう</rt><rp>）</rp></ruby>への<ruby>到達<rp>（</rp><rt>とうたつ</rt><rp>）</rp></ruby></span><strong class="trial-value">26.6%</strong>
+<div class="trial-track percent" aria-hidden="true"><i class="" style="--start:0.00%;--width:26.60%"></i></div>
+</div></div></div>
+<p class="cap trial-note"><ruby>第<rp>（</rp><rt>だい</rt><rp>）</rp></ruby>3<ruby>段階<rp>（</rp><rt>だんかい</rt><rp>）</rp></ruby>・<ruby>表<rp>（</rp><rt>ひょう</rt><rp>）</rp></ruby>19。<ruby>体<rp>（</rp><rt>からだ</rt><rp>）</rp></ruby>そのものが<ruby>変<rp>（</rp><rt>か</rt><rp>）</rp></ruby>わると、<ruby>自分<rp>（</rp><rt>じぶん</rt><rp>）</rp></ruby>の<ruby>記憶<rp>（</rp><rt>きおく</rt><rp>）</rp></ruby>ありの<ruby>到達成功率<rp>（</rp><rt>とうたつせいこうりつ</rt><rp>）</rp></ruby>は<ruby>記憶<rp>（</rp><rt>きおく</rt><rp>）</rp></ruby>なしより9.8ポイント<ruby>低<rp>（</rp><rt>ひく</rt><rp>）</rp></ruby>くなりました。</p>
+</div></div></section>
 <section class="slide" data-edition="ja" aria-label="PDF 26ページ · 二層理論" inert><div class="inner"><p class="lab"><ruby>第<rp>（</rp><rt>だい</rt><rp>）</rp></ruby>3<ruby>部<rp>（</rp><rt>ぶ</rt><rp>）</rp></ruby> ・ <ruby>結論<rp>（</rp><rt>けつろん</rt><rp>）</rp></ruby></p><h1 class="t1"><ruby>二層理論<rp>（</rp><rt>にそうりろん</rt><rp>）</rp></ruby></h1><p class="sub"><ruby>動<rp>（</rp><rt>うご</rt><rp>）</rp></ruby>きの<ruby>持<rp>（</rp><rt>も</rt><rp>）</rp></ruby>ち<ruby>主<rp>（</rp><rt>ぬし</rt><rp>）</rp></ruby>を<ruby>見分<rp>（</rp><rt>みわ</rt><rp>）</rp></ruby>ける<ruby>力<rp>（</rp><rt>ちから</rt><rp>）</rp></ruby>と、<ruby>自分<rp>（</rp><rt>じぶん</rt><rp>）</rp></ruby>の<ruby>答<rp>（</rp><rt>こた</rt><rp>）</rp></ruby>えを<ruby>見直<rp>（</rp><rt>みなお</rt><rp>）</rp></ruby>す<ruby>力<rp>（</rp><rt>ちから</rt><rp>）</rp></ruby>。</p></div></section>
 <section class="slide" data-edition="ja" aria-label="PDF 27ページ · 機能的な自己認識の二層" inert><div class="inner"><h2 class="t2"><ruby>機能的<rp>（</rp><rt>きのうてき</rt><rp>）</rp></ruby>な<ruby>自己認識<rp>（</rp><rt>じこにんしき</rt><rp>）</rp></ruby>の<ruby>二層<rp>（</rp><rt>にそう</rt><rp>）</rp></ruby></h2><div class="cards"><div><b>1<ruby>層<rp>（</rp><rt>そう</rt><rp>）</rp></ruby>　「これは<ruby>自分<rp>（</rp><rt>じぶん</rt><rp>）</rp></ruby>だ」</b><p><ruby>出<rp>（</rp><rt>だ</rt><rp>）</rp></ruby>した<ruby>指令<rp>（</rp><rt>しれい</rt><rp>）</rp></ruby>と<ruby>実際<rp>（</rp><rt>じっさい</rt><rp>）</rp></ruby>の<ruby>動<rp>（</rp><rt>うご</rt><rp>）</rp></ruby>きを<ruby>比<rp>（</rp><rt>くら</rt><rp>）</rp></ruby>べ、<ruby>自分<rp>（</rp><rt>じぶん</rt><rp>）</rp></ruby>の<ruby>体<rp>（</rp><rt>からだ</rt><rp>）</rp></ruby>を<ruby>見分<rp>（</rp><rt>みわ</rt><rp>）</rp></ruby>けます。</p></div><div><b>2<ruby>層<rp>（</rp><rt>そう</rt><rp>）</rp></ruby>　「<ruby>自分<rp>（</rp><rt>じぶん</rt><rp>）</rp></ruby>の<ruby>答<rp>（</rp><rt>こた</rt><rp>）</rp></ruby>えは<ruby>間違<rp>（</rp><rt>まちが</rt><rp>）</rp></ruby>っているかも」</b><p><ruby>自分<rp>（</rp><rt>じぶん</rt><rp>）</rp></ruby>の<ruby>答<rp>（</rp><rt>こた</rt><rp>）</rp></ruby>えにどれだけ<ruby>自信<rp>（</rp><rt>じしん</rt><rp>）</rp></ruby>があるか<ruby>確<rp>（</rp><rt>たし</rt><rp>）</rp></ruby>かめ、<ruby>必要<rp>（</rp><rt>ひつよう</rt><rp>）</rp></ruby>なものを<ruby>見直<rp>（</rp><rt>みなお</rt><rp>）</rp></ruby>します。</p></div></div></div></section>
 <section class="slide" data-edition="ja" aria-label="PDF 28ページ · 人との比較と今後の課題" inert><div class="inner"><h2 class="t2"><ruby>人<rp>（</rp><rt>ひと</rt><rp>）</rp></ruby>との<ruby>比較<rp>（</rp><rt>ひかく</rt><rp>）</rp></ruby>と<ruby>今後<rp>（</rp><rt>こんご</rt><rp>）</rp></ruby>の<ruby>課題<rp>（</rp><rt>かだい</rt><rp>）</rp></ruby></h2><div class="cards"><div><b><ruby>発達<rp>（</rp><rt>はったつ</rt><rp>）</rp></ruby></b><p><ruby>報告書<rp>（</rp><rt>ほうこくしょ</rt><rp>）</rp></ruby>は、<ruby>乳児<rp>（</rp><rt>にゅうじ</rt><rp>）</rp></ruby>が<ruby>自分<rp>（</rp><rt>じぶん</rt><rp>）</rp></ruby>の<ruby>動<rp>（</rp><rt>うご</rt><rp>）</rp></ruby>きに<ruby>気<rp>（</rp><rt>き</rt><rp>）</rp></ruby>づく<ruby>研究<rp>（</rp><rt>けんきゅう</rt><rp>）</rp></ruby>と、<ruby>子<rp>（</rp><rt>こ</rt><rp>）</rp></ruby>どもが<ruby>答<rp>（</rp><rt>こた</rt><rp>）</rp></ruby>えへの<ruby>自信<rp>（</rp><rt>じしん</rt><rp>）</rp></ruby>を<ruby>示<rp>（</rp><rt>しめ</rt><rp>）</rp></ruby>す<ruby>研究<rp>（</rp><rt>けんきゅう</rt><rp>）</rp></ruby>を<ruby>紹介<rp>（</rp><rt>しょうかい</rt><rp>）</rp></ruby>しています。</p></div><div><b><ruby>今回<rp>（</rp><rt>こんかい</rt><rp>）</rp></ruby>の<ruby>範囲<rp>（</rp><rt>はんい</rt><rp>）</rp></ruby></b><p><ruby>測<rp>（</rp><rt>はか</rt><rp>）</rp></ruby>ったのはAIの<ruby>行動<rp>（</rp><rt>こうどう</rt><rp>）</rp></ruby>です。AIが<ruby>内側<rp>（</rp><rt>うちがわ</rt><rp>）</rp></ruby>で「<ruby>自分<rp>（</rp><rt>じぶん</rt><rp>）</rp></ruby>」を<ruby>感<rp>（</rp><rt>かん</rt><rp>）</rp></ruby>じるかは<ruby>今後<rp>（</rp><rt>こんご</rt><rp>）</rp></ruby>の<ruby>問<rp>（</rp><rt>と</rt><rp>）</rp></ruby>いとして<ruby>残<rp>（</rp><rt>のこ</rt><rp>）</rp></ruby>ります。</p></div><div><b><ruby>次<rp>（</rp><rt>つぎ</rt><rp>）</rp></ruby>の<ruby>実験<rp>（</rp><rt>じっけん</rt><rp>）</rp></ruby></b><p><ruby>人<rp>（</rp><rt>ひと</rt><rp>）</rp></ruby>にも<ruby>同<rp>（</rp><rt>おな</rt><rp>）</rp></ruby>じ<ruby>課題<rp>（</rp><rt>かだい</rt><rp>）</rp></ruby>を<ruby>出<rp>（</rp><rt>だ</rt><rp>）</rp></ruby>し、より<ruby>複雑<rp>（</rp><rt>ふくざつ</rt><rp>）</rp></ruby>な<ruby>環境<rp>（</rp><rt>かんきょう</rt><rp>）</rp></ruby>でも<ruby>確<rp>（</rp><rt>たし</rt><rp>）</rp></ruby>かめます。</p></div></div></div></section>
@@ -222,8 +516,8 @@ rt{font-size:.52em;font-weight:500;color:var(--self);letter-spacing:0}
 </main>
 
 <nav class="edition" aria-label="발표 언어 · 言語">
-<button type="button" data-language="ko" lang="ko" aria-pressed="true">한국어</button>
-<button type="button" data-language="ja" lang="ja" aria-pressed="false"><ruby>日本語<rp>（</rp><rt>にほんご</rt><rp>）</rp></ruby></button>
+<button type="button" data-language="ja" lang="ja" aria-pressed="true"><ruby>日本語<rp>（</rp><rt>にほんご</rt><rp>）</rp></ruby></button>
+<button type="button" data-language="ko" lang="ko" aria-pressed="false">한국어</button>
 </nav>
 <p class="hint" id="hint">스페이스바나 → 키로 넘기기</p>
 <div class="ui"><button id="prev" aria-label="이전">←</button><button id="next" aria-label="다음">→</button><div class="bar"><i id="bar"></i></div><span class="n" id="n" aria-live="polite"></span></div>
@@ -318,7 +612,23 @@ languageButtons.forEach(button => button.addEventListener('click', () => {
   if (language !== document.documentElement.lang) openEdition(language);
   button.blur();
 }));
-openEdition('ko');
+openEdition('ja');
+
+for (const trial of document.querySelectorAll('.trial')) {
+  const choices = [...trial.querySelectorAll('[data-choice]')];
+  const panels = [...trial.querySelectorAll('[data-panel]')];
+  for (const choice of choices) {
+    choice.addEventListener('click', () => {
+      const selected = choice.dataset.choice;
+      for (const button of choices) {
+        button.setAttribute('aria-pressed', String(button === choice));
+      }
+      for (const panel of panels) {
+        panel.hidden = panel.dataset.panel !== selected;
+      }
+    });
+  }
+}
 
 /* live traces */
 const cv=document.getElementById('cv');let cut=false,t=0;const N=160,e=[],a=[],b=[];
