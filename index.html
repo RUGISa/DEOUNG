@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나는 어디서 시작되는가</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a quiet research talk: one statement per slide, plenty of white
+   IDEA a printed keynote deck; each slide a single sheet, builds appear on key press
+   PICTURE the two-stream display and the result figures, drawn in black lines on white
+   COLOUR white, near-black ink, mid grey, one blue reserved for "self" and the finding
+   TYPE Noto Sans KR 700 for statements, 300/400 for text
+   LAYOUT 16:9-ish sheet centred in the window, left-aligned text, figure fills the lower half; phones stack */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mid:#6e6e73;--soft:#d2d2d7;--self:#0066cc;--warm:#b4441b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+h1,h2{font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,7vh,90px) clamp(22px,8vw,140px) clamp(64px,10vh,110px);opacity:0;visibility:hidden;transform:translateY(28px);transition:opacity .7s cubic-bezier(.25,.7,.25,1),transform .7s cubic-bezier(.25,.7,.25,1),visibility 0s linear .7s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition-delay:.12s,.12s,0s}
+.slide.past{transform:translateY(-28px)}
+.inner{width:100%;max-width:1120px;margin:0 auto}
+.f{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.f.show{opacity:1;transform:none}
+.t1{font-size:clamp(40px,7vw,92px)}
+.t2{font-size:clamp(30px,4.4vw,56px)}
+.sub{font-size:clamp(17px,1.9vw,22px);color:var(--mid);font-weight:300;margin-top:22px;max-width:40em}
+.sub b{color:var(--ink);font-weight:500}
+.lab{font-size:15px;color:var(--mid);margin-bottom:18px}
+.num{font-size:clamp(72px,14vw,190px);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.blue{color:var(--self)}
+.rule{border:0;border-top:1px solid var(--soft);margin:36px 0}
+.ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:14px clamp(22px,8vw,140px) 18px;font-size:13px;color:var(--mid);z-index:5}
+.ui .bar{flex:1;height:2px;background:#ececf0;border-radius:1px;overflow:hidden}
+.ui .bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .5s ease}
+.ui button{font:inherit;width:44px;height:44px;border-radius:50%;border:1px solid var(--soft);background:#fff;color:var(--ink);cursor:pointer;font-size:16px}
+.ui button:focus-visible{outline:2px solid var(--self);outline-offset:2px}
+.ui .n{font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right}
+.hint{position:fixed;top:18px;right:clamp(22px,8vw,140px);font-size:13px;color:var(--mid);transition:opacity .6s}
+</style>
+
+<main class="deck" id="deck">
+
+<section class="slide" data-title="표지"><div class="inner">
+<p class="lab">연구 발표 · 2026년 12월</p>
+<h1 class="t1">‘나’는 어디서<br>시작되는가</h1>
+<p class="sub">자의식 발생에 관한 다섯 가지 가설을 작은 인공지능으로 시험했다.</p>
+<p class="sub" style="margin-top:56px;font-size:16px">최민서</p>
+</div></section>
+
+<section class="slide" data-title="질문"><div class="inner">
+<h2 class="t2">자의식은 왜, 어떻게 생길까.</h2>
+<style>.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:56px;border-top:1px solid var(--ink)}.five div{padding:20px 18px 0 0}.five b{display:block;font-size:clamp(18px,2vw,24px);font-weight:700;margin-bottom:8px}.five span{font-size:15px;color:var(--mid);line-height:1.5}@media(max-width:760px){.five{grid-template-columns:1fr 1fr}.five div{padding-bottom:16px}}</style>
+<div class="five">
+<div class="f"><b>진화</b><span>살아남는 데 유리해서 선택되었다</span></div>
+<div class="f"><b>자기모델</b><span>뇌가 자기 몸의 모델을 만든다</span></div>
+<div class="f"><b>사회적 형성</b><span>타인과의 상호작용이 자기를 만든다</span></div>
+<div class="f"><b>고차 사고</b><span>자기 상태를 다시 생각한다</span></div>
+<div class="f"><b>창발</b><span>요소가 합쳐질 때 새로 나타난다</span></div>
+</div>
+</div></section>
+
+<section class="slide" data-title="측정 대상"><div class="inner">
+<h2 class="t2">느낌은 잴 수 없다.<br>그래서 능력을 쟀다.</h2>
+<style>.abil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:52px}.abil div{border-top:1px solid var(--soft);padding-top:14px;font-size:clamp(16px,1.6vw,19px)}.abil span{display:block;font-size:14px;color:var(--mid);margin-top:4px}@media(max-width:760px){.abil{grid-template-columns:1fr 1fr;gap:18px 22px}}</style>
+<div class="abil">
+<div class="f">나와 남의 구분<span>두 움직임 중 내 몸 고르기</span></div>
+<div class="f">자기 몸 사용<span>처음 보는 몸으로 목표에 가기</span></div>
+<div class="f">자기 점검<span>틀렸을 판단을 골라 고치기</span></div>
+<div class="f">협동<span>낯선 상대와 목표 맞추기</span></div>
+<div class="f">자기 연속성<span>과거의 나를 기억해 쓰기</span></div>
+<div class="f">자기 지식<span>내 성공을 스스로 예측하기</span></div>
+</div>
+</div></section>
+
+<section class="slide" data-title="실험 세계"><div class="inner">
+<style>.world{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:36px}.fig{position:relative;height:clamp(220px,38vh,380px)}.fig canvas{position:absolute;inset:0;width:100%;height:100%}.wt p{font-size:clamp(16px,1.6vw,19px);color:var(--mid);margin-bottom:18px}.wt p b{color:var(--ink);font-weight:500}.tog{font:inherit;font-size:14px;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:6px;cursor:pointer;margin-top:6px}.tog[aria-pressed=true]{background:var(--ink);color:#fff}@media(max-width:760px){.world{grid-template-columns:1fr}.fig{height:200px}}</style>
+<h2 class="t2">두 칸 중 어느 쪽이 나일까.</h2>
+<div class="world">
+<div class="fig"><canvas id="cv" aria-label="내 명령과 A, B 두 칸의 움직임"></canvas></div>
+<div class="wt">
+<p class="f">AI가 아는 것은 <b>자기가 내린 명령</b>뿐이다. 두 칸에는 자기 몸과 상대가 매번 무작위로 놓인다.</p>
+<p class="f">그래서 <b>내 명령과 함께 움직이는 쪽</b>을 스스로 찾아야 한다. 파란 선이 그쪽이다.</p>
+<p class="f">명령 정보를 끊으면, 가를 근거가 사라진다.</p>
+<button class="tog f" id="cut" aria-pressed="false">명령 정보 끊기</button>
+</div>
+</div>
+</div></section>
+
+<section class="slide" data-title="정답 누출 검사"><div class="inner">
+<p class="lab">공정성 확인</p>
+<div class="num">0.50</div>
+<p class="sub">자기 명령 없이 화면의 위치·크기·순서만 보고 맞히면 찍기와 같다. 처음 만든 세계에서는 0.64가 나와 단서가 새는 것을 찾아 고쳤다. 비교하는 조건은 정보·크기·학습량을 모두 맞췄고, 판정 기준은 실험 전에 고정했다.</p>
+</div></section>
+
+<section class="slide" data-title="1단계"><div class="inner">
+<p class="lab">1단계 · 가설마다 따로 시험</p>
+<h2 class="t2">기준을 넘은 것은 하나뿐이었다.</h2>
+<style>.ci{margin-top:44px;display:grid;gap:14px}.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:16px;align-items:center;font-size:16px}.row .v{text-align:right;color:var(--mid);font-variant-numeric:tabular-nums;white-space:nowrap}.tr{position:relative;height:22px}.tr .z{position:absolute;top:0;bottom:0;width:1px;background:var(--ink)}.tr .m{position:absolute;top:3px;bottom:3px;border-left:1px dashed var(--mid)}.tr .r{position:absolute;top:10px;height:2px;background:#9a9aa0}.tr .p{position:absolute;top:5px;width:12px;height:12px;border-radius:50%;background:#9a9aa0;transform:translateX(-50%)}.row.w .r,.row.w .p{background:var(--self)}.row.w{font-weight:700}.row.w .v{color:var(--self)}.ax{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:16px;font-size:13px;color:var(--mid)}.ax div{position:relative;height:18px}.ax div span{position:absolute;transform:translateX(-50%);white-space:nowrap}.cap{font-size:14px;color:var(--mid);margin-top:20px}@media(max-width:600px){.row,.ax{grid-template-columns:5.6em minmax(0,1fr) 4.4em;gap:8px;font-size:14px}}</style>
+<div class="ci f" id="ci"></div>
+<div class="ax f" id="ax"></div>
+<p class="cap f">점은 켰을 때 − 껐을 때의 차이, 선은 95% 신뢰구간, 점선은 미리 정한 최소 기준.</p>
+</div></section>
+
+<section class="slide" data-title="고차 사고"><div class="inner">
+<p class="lab">1단계 핵심</p>
+<div class="num blue">+0.092</div>
+<p class="sub">자신 없는 판단을 골라 다시 보게 하자, 같은 비용으로 <b>재검토 100건당 오류를 9.2개 더</b> 고쳤다.</p>
+<hr class="rule f">
+<p class="sub f" style="margin-top:0">확신 정보를 다른 문제의 것과 섞으면 오히려 −0.199. 다른 구조의 신경망에서도 +0.123으로 재현됐다.</p>
+</div></section>
+
+<section class="slide" data-title="2단계"><div class="inner">
+<p class="lab">2단계 · 같은 시험으로 정면 대결</p>
+<h2 class="t2">16가지 조합, 네 가지 시험.</h2>
+<style>.mx{margin-top:40px;overflow-x:auto}.mx table{border-collapse:collapse;width:100%;min-width:520px;font-variant-numeric:tabular-nums}.mx th{font-size:14px;font-weight:400;color:var(--mid);text-align:right;padding:0 0 12px;border-bottom:1px solid var(--ink)}.mx th:first-child{text-align:left}.mx td{padding:14px 0;border-bottom:1px solid #ececf0;text-align:right;font-size:clamp(16px,1.7vw,20px)}.mx td:first-child{text-align:left;font-weight:500}.mx td.h{color:var(--self);font-weight:700}.mx td.b{color:var(--warm)}</style>
+<div class="mx f"><table>
+<thead><tr><th>기제</th><th>나/남 구분</th><th>자기 몸 사용</th><th>오류 수정</th><th>협동</th></tr></thead>
+<tbody>
+<tr><td>고차 사고</td><td>+0.002</td><td>0.000</td><td class="h">+0.101</td><td>−0.001</td></tr>
+<tr><td>진화</td><td>−0.001</td><td>0.000</td><td>+0.001</td><td>0.000</td></tr>
+<tr><td>사회적 상호작용</td><td class="b">−0.022</td><td>0.000</td><td>−0.005</td><td>+0.013</td></tr>
+<tr><td>자기모델</td><td>−0.012</td><td>0.000</td><td>−0.001</td><td>−0.003</td></tr>
+<tr><td>창발(결합)</td><td>−0.003</td><td>0.000</td><td>−0.002</td><td>+0.001</td></tr>
+</tbody></table></div>
+<p class="cap f">값은 기제를 켰을 때 좋아진 정도. 반복 32회. 고차 사고는 오류 수정에서만, 그것만 켜도 생기고 그것만 끄면 사라졌다.</p>
+</div></section>
+
+<section class="slide" data-title="발견"><div class="inner">
+<p class="lab">2단계에서 가장 중요한 관찰</p>
+<div class="num">0.815</div>
+<p class="sub">네 기제를 모두 꺼도, AI는 이미 나와 남을 구분했다. 무엇을 켜도 이 값은 거의 변하지 않았다.</p>
+<p class="sub f"><b>‘나’의 바탕은 다섯 가설 바깥, 더 기본적인 곳에서 오고 있었다.</b></p>
+</div></section>
+
+<section class="slide" data-title="3단계"><div class="inner">
+<p class="lab">3단계 · 바탕의 원인</p>
+<h2 class="t2">내 명령 정보를 지우면, ‘나’도 사라질까.</h2>
+<style>.seq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,3vw,40px);margin-top:52px}.seq div{border-top:1px solid var(--ink);padding-top:16px}.seq .v{font-size:clamp(40px,6vw,76px);font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}.seq p{font-size:15px;color:var(--mid);margin-top:10px}@media(max-width:760px){.seq{grid-template-columns:1fr 1fr;gap:22px}}</style>
+<div class="seq">
+<div class="f"><div class="v">0.816</div><p>정상</p></div>
+<div class="f"><div class="v" style="color:var(--mid)">0.499</div><p>명령 정보를 지우고 학습 — 찍기 수준</p></div>
+<div class="f"><div class="v" style="color:var(--warm)">0.478</div><p>다 배운 뒤 시험 도중 끊기</p></div>
+<div class="f"><div class="v blue">0.816</div><p>다시 연결 — 곧바로 회복</p></div>
+</div>
+<p class="sub f" style="margin-top:44px"><b>바탕이 되는 ‘나’는 내 행동과 그 결과의 연결에서 생긴다.</b></p>
+</div></section>
+
+<section class="slide" data-title="심리적 자기"><div class="inner">
+<p class="lab">3단계 · 조금 더 사람다운 자기</p>
+<h2 class="t2">기억은 ‘나의 것’으로 쓰였다.<br>그러나 자기를 정확히 알지는 못했다.</h2>
+<style>.hb{margin-top:44px;display:grid;gap:12px;max-width:760px}.hr{display:grid;grid-template-columns:9em minmax(0,1fr) 3.6em;gap:14px;align-items:center;font-size:16px}.hr .b{height:10px;background:#ececf0}.hr .b i{display:block;height:100%;background:#9a9aa0}.hr.me .b i{background:var(--self)}.hr .v{text-align:right;font-variant-numeric:tabular-nums}@media(max-width:600px){.hr{grid-template-columns:6.5em minmax(0,1fr) 3.2em;font-size:14px}}</style>
+<div class="hb f">
+<div class="hr me"><span>자기 기억</span><div class="b"><i style="width:79%"></i></div><span class="v">0.790</span></div>
+<div class="hr"><span>기억 없음</span><div class="b"><i style="width:68.4%"></i></div><span class="v">0.684</span></div>
+<div class="hr"><span>남의 기억</span><div class="b"><i style="width:60.9%"></i></div><span class="v">0.609</span></div>
+</div>
+<p class="cap f" style="margin-top:12px">위치가 바뀐 뒤 나와 남을 구분한 정확도.</p>
+<p class="sub f">“이번엔 성공할 것”이라는 자기 예측은 바깥 관찰자보다 덜 정확했고(0.628 대 0.656), 자기를 11%포인트 과대평가했다.</p>
+</div></section>
+
+<section class="slide" data-title="두 층"><div class="inner">
+<p class="lab">결론</p>
+<h2 class="t2">자의식은 두 층이다.</h2>
+<style>.lay{margin-top:48px;display:grid;gap:0;max-width:880px}.ly{display:grid;grid-template-columns:5em minmax(0,1fr);gap:24px;padding:24px 0;border-top:1px solid var(--ink)}.ly:last-child{border-bottom:1px solid var(--ink)}.ly .k{font-size:15px;color:var(--mid);padding-top:6px}.ly b{display:block;font-size:clamp(22px,2.8vw,34px);font-weight:700;letter-spacing:-.02em}.ly span{display:block;font-size:16px;color:var(--mid);margin-top:6px}</style>
+<div class="lay">
+<div class="ly f"><span class="k">2층</span><div><b>“내가 틀렸을 수도 있다”</b><span>자기 판단을 다시 따지는 고차 사고에서 생긴다.</span></div></div>
+<div class="ly f"><span class="k">1층</span><div><b class="blue">“이건 나다”</b><span>내 행동과 그 결과의 연결에서 생긴다.</span></div></div>
+</div>
+<p class="cap f" style="margin-top:20px">두 층 모두, 해당 요소를 넣으면 생기고 빼면 사라졌다. 진화·자기모델·사회·결합은 바탕을 기준 이상으로 높이지 못했다.</p>
+</div></section>
+
+<section class="slide" data-title="사람과 비교"><div class="inner">
+<p class="lab">사람의 발달과 비교</p>
+<h2 class="t2">아기가 자라는 순서와 닮았다.</h2>
+<style>.tl{position:relative;margin-top:64px;height:150px}.tl .ln{position:absolute;left:0;right:0;top:20px;height:1px;background:var(--ink)}.tl .pt{position:absolute;top:0;width:min(40%,360px)}.tl .pt::before{content:"";position:absolute;left:0;top:14px;width:13px;height:13px;border-radius:50%;background:var(--ink)}.tl .pt.a::before{background:var(--self)}.tl .pt div{padding-top:44px}.tl b{font-size:clamp(26px,3.4vw,40px);font-weight:700;letter-spacing:-.02em;display:block}.tl span{font-size:15px;color:var(--mid)}@media(max-width:600px){.tl{height:220px}.tl .pt{width:46%}}</style>
+<div class="tl">
+<div class="ln"></div>
+<div class="pt a f" style="left:8%"><div><b class="blue">5개월</b><span>자기 다리 움직임과 화면 속 움직임의 일치를 알아본다. 1층.</span></div></div>
+<div class="pt f" style="left:54%"><div><b>3세 무렵</b><span>맞은 답과 틀린 답에 다른 확신을 보고한다. 2층.</span></div></div>
+</div>
+<p class="cap f" style="margin-top:28px">AI에서의 결과가 사람도 같은 길을 간다는 증거는 아니다. 사람에게서 확인할 가설이다. 출처: Bahrick &amp; Watson (1985) 외.</p>
+</div></section>
+
+<section class="slide" data-title="한계"><div class="inner">
+<h2 class="t2">이 연구가 말하지 않는 것.</h2>
+<style>.lim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:52px}.lim div{border-top:1px solid var(--soft);padding-top:16px}.lim b{display:block;font-size:19px;margin-bottom:8px}.lim span{font-size:15px;color:var(--mid)}@media(max-width:760px){.lim{grid-template-columns:1fr;gap:18px}}</style>
+<div class="lim">
+<div class="f"><b>느낌</b><span>측정한 것은 밖에서 볼 수 있는 능력이다. AI가 무언가를 경험하는지는 판단하지 않는다.</span></div>
+<div class="f"><b>규모</b><span>한 직선 위의 몸과 작은 신경망. 더 복잡한 세계와 큰 모델에서 다시 확인해야 한다.</span></div>
+<div class="f"><b>다음</b><span>같은 과제를 사람에게 실시해 두 층 구조를 확인하는 것이 다음 실험이다.</span></div>
+</div>
+</div></section>
+
+<section class="slide" data-title="끝"><div class="inner">
+<h1 class="t1">‘나’는 내 행동이<br>세상을 바꾸는 것을<br>알아보는 데서 시작된다.</h1>
+<p class="sub">감사합니다. · 최민서</p>
+</div></section>
+
+</main>
+
+<p class="hint" id="hint">스페이스바나 → 키로 넘기기</p>
+<div class="ui"><button id="prev" aria-label="이전">←</button><button id="next" aria-label="다음">→</button><div class="bar"><i id="bar"></i></div><span class="n" id="n"></span></div>
+
+<script>
+{
+const S=[...document.querySelectorAll('.slide')];
+let i=0,step=0;
+const frags=s=>[...s.querySelectorAll('.f')];
+/* 1단계 rows */
+const H=[['진화',.014,-.020,.048,.05],['자기모델',.022,.016,.027,.03],['사회적 형성',-.009,-.017,0,.03],['고차 사고',.092,.081,.103,.03],['창발',-.002,-.009,.005,.02]];
+const lo=-.04,hi=.12,X=v=>((v-lo)/(hi-lo)*100).toFixed(2)+'%';
+document.getElementById('ci').innerHTML=H.map(([n,m,a,b,c])=>`<div class="row${n==='고차 사고'?' w':''}"><span>${n}</span><div class="tr"><span class="z" style="left:${X(0)}"></span><span class="m" style="left:${X(c)}"></span><span class="r" style="left:${X(a)};width:calc(${X(b)} - ${X(a)})"></span><span class="p" style="left:${X(m)}"></span></div><span class="v">${m>0?'+':''}${m.toFixed(3)}</span></div>`).join('');
+document.getElementById('ax').innerHTML='<span></span><div>'+[-.04,0,.04,.08,.12].map(v=>`<span style="left:${X(v)}">${v>0?'+':''}${v.toFixed(2)}</span>`).join('')+'</div><span></span>';
+
+function show(n,st){
+  n=Math.max(0,Math.min(S.length-1,n));
+  S.forEach((s,k)=>{s.classList.toggle('on',k===n);s.classList.toggle('past',k<n);s.setAttribute('aria-hidden',k!==n)});
+  const fs=frags(S[n]);st=st===-1?fs.length:Math.max(0,Math.min(fs.length,st));
+  fs.forEach((f,k)=>f.classList.toggle('show',k<st));
+  i=n;step=st;
+  document.getElementById('n').textContent=`${n+1} / ${S.length}`;
+  document.getElementById('bar').style.width=((n+1)/S.length*100)+'%';
+  try{history.replaceState(null,'','#s'+(n+1))}catch(e){}
+}
+function next(){const fs=frags(S[i]);if(step<fs.length)show(i,step+1);else if(i<S.length-1)show(i+1,0)}
+function prev(){if(step>0)show(i,step-1);else if(i>0)show(i-1,-1)}
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+  const k=e.key;
+  if(k===' '&&e.shiftKey||k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();prev()}
+  else if(k===' '||k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k==='Enter'){e.preventDefault();next()}
+  else if(k==='Home'){show(0,0)}else if(k==='End'){show(S.length-1,-1)}
+  document.getElementById('hint').style.opacity=0;
+});
+document.getElementById('next').addEventListener('click',next);
+document.getElementById('prev').addEventListener('click',prev);
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)(d<0?next:prev)();tx=null});
+let wl=0;addEventListener('wheel',e=>{const t=Date.now();if(t-wl<700||Math.abs(e.deltaY)<25)return;wl=t;(e.deltaY>0?next:prev)()},{passive:true});
+if(matchMedia('(pointer:coarse)').matches)document.getElementById('hint').textContent='옆으로 밀어서 넘기기';
+const m=location.hash.match(/^#s(\d+)$/);show(m?+m[1]-1:0,m?-1:0);
+
+/* live traces */
+const cv=document.getElementById('cv');let cut=false,t=0;const N=160,e=[],a=[],b=[];
+let sd=11;const r=()=>(sd=sd*16807%2147483647)/2147483647;
+const cmd=k=>Math.sin(k*.05)*.65+Math.sin(k*.13+1)*.3;
+function push(){const k=t++;const ev=cmd(k);e.push(ev);b.push(-.85*ev+(r()-.5)*.14);a.push(Math.sin(k*.031+2)*.55+Math.sin(k*.09)*.3+(r()-.5)*.16);if(e.length>N){e.shift();a.shift();b.shift()}}
+for(let k=0;k<N;k++)push();
+function draw(){const d=devicePixelRatio||1,W=cv.clientWidth,Hh=cv.clientHeight;if(!W)return;if(cv.width!==W*d){cv.width=W*d;cv.height=Hh*d}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,Hh);
+ const L=Hh/3,x0=52,rows=[['내 명령',cut?e.map(()=>0):e,'#111',1.6],['A칸',a,'#9a9aa0',1.6],['B칸',b,cut?'#9a9aa0':'#0066cc',cut?1.6:2.4]];
+ rows.forEach(([n,arr,col,lw],k)=>{const y=L*(k+.5);c.strokeStyle='#ececf0';c.lineWidth=1;c.beginPath();c.moveTo(x0,y);c.lineTo(W,y);c.stroke();
+  c.beginPath();arr.forEach((v,j)=>{const px=x0+j/(N-1)*(W-x0),py=y-v*L*.3;j?c.lineTo(px,py):c.moveTo(px,py)});c.strokeStyle=col;c.lineWidth=lw;c.stroke();
+  c.fillStyle='#6e6e73';c.font='400 13px "Noto Sans KR",sans-serif';c.fillText(n,0,y+4)})}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(){if(S[i]&&S[i].contains(cv)){push();draw()}if(!reduce)requestAnimationFrame(loop)}
+const ro=new ResizeObserver(draw);ro.observe(cv);loop();draw();
+const tg=document.getElementById('cut');tg.addEventListener('click',()=>{cut=!cut;tg.setAttribute('aria-pressed',cut);tg.textContent=cut?'명령 정보 다시 연결':'명령 정보 끊기';draw()});
+}
+</script>
+</body>
+</html>
